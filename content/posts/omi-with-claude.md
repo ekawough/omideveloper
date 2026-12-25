@@ -86,7 +86,7 @@ You can disconnect at any time from the same Connectors page.
 
 - **The sign-in page won't open.** Check the address character by character. It should be exactly `https://api.omi.me/v1/mcp`.
 - **It's connected but empty.** You may have signed in to a different Omi account than the one your pendant uses.
-- **Some results are cut short.** Omi says some older content needs a paid plan.
+- **Some conversations are locked.** Claude connects on any Omi plan, but Omi locks some conversations on the free one.
 - **It says you've hit a limit.** Wait a minute, then ask again.
 
 Using Claude Code? Omi's setup page gives a one-line command that uses a key from your Omi account.

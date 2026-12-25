@@ -10,12 +10,15 @@ faq:
   - q: Is the Omi necklace worth it in 2026?
     a: "Yes, if you have a lot of in-person conversations and need notes, tasks or follow-ups from them. If you mostly take phone calls, it is a weaker fit, because Omi does not record calls inside your phone app."
   - q: Do you need a subscription to use Omi?
-    a: "No. Every Omi comes with a free plan. Pro costs $29.99 a month or $269.91 a year and adds live transcripts, speaker names and 1,000 questions a month."
+    a: "No. The free plan costs nothing and isn't a trial. It includes 300 premium transcription minutes and 30 questions a month. Pro costs $29.99 a month or $269.91 a year and adds live transcripts, speaker names, 1,000 questions a month and no monthly minute limit."
   - q: How long does the Omi battery last?
-    a: "Omi lists 2 to 3 days on one charge. That figure went up during 2026, so older reviews show a shorter one."
+    a: "Omi's store says 2 to 3 days on one charge. Its hardware guide says about a day. Plan to charge it every night."
   - q: Is Omi always listening?
     a: "Yes. While you wear it and it's paired, Omi captures conversations continuously. You don't press a button. Tell the people around you."
 sources:
+  - ["Omi help: Free and Pro plans", "https://help.omi.me/en/articles/12058411-omi-plans-free-and-omi-pro"]
+  - ["Omi refund policy", "https://www.omi.me/policies/refund-policy"]
+  - ["Omi hardware guide", "https://docs.omi.me/doc/hardware/how-the-pendant-works"]
   - ["Omi FAQ", "https://www.omi.me/pages/learn-omi-faq"]
   - ["Omi product page", "https://www.omi.me/products/omi"]
   - ["AI-Powered Buy, Omi review", "https://aipoweredbuy.com/blog/omi-review/"]
@@ -50,13 +53,13 @@ Omi's home page showed $129 and another of its pages showed $109. Our Buy Omi li
 
 **It's open.** The software and the hardware designs are open source. Developers get webhooks, chat tools and a connection that lets [Claude](/blog/omi-with-claude) or [ChatGPT](/blog/omi-with-chatgpt) search your conversations.
 
-**You can send it back.** Omi lists a 30-day return window and a one-year warranty.
+**There's a return window.** You have 30 days to ask for a return. Omi reviews each request, and you pay the return shipping. There's also a limited one-year warranty.
 
 ## What's not so good
 
 **It doesn't record phone calls.** Omi's FAQ says it does not capture calls inside your phone app. Put the call on speaker near the pendant and it hears the room, the same as any other conversation.
 
-**The free plan is for light use.** Transcripts come later instead of live, and you don't get speaker names. If you wear it all day for work, plan on paying for Pro.
+**The free plan is for light use.** You get 300 premium transcription minutes a month, about five hours. Transcripts come later instead of live, and you don't get speaker names. If you wear it all day for work, plan on paying for Pro.
 
 **It makes mistakes.** Noise, crosstalk and names trip it up, like every tool of this kind. Read the notes before you send them to a client.
 

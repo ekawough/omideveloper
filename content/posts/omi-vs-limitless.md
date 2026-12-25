@@ -17,6 +17,7 @@ sources:
   - ["Limitless (the site was not loading when we last tried)", "https://www.limitless.ai/"]
   - ["Omi help: third-party devices", "https://help.omi.me/en/articles/13149904-third-party-devices"]
   - ["Omi: using its app with other wearables", "https://www.omi.me/blogs/articles/can-i-use-omi-s-app-with-other-ai-wearables-i-already-own"]
+  - ["Omi hardware guide", "https://docs.omi.me/doc/hardware/how-the-pendant-works"]
   - ["Omi FAQ", "https://www.omi.me/pages/learn-omi-faq"]
 ---
 
@@ -59,9 +60,9 @@ Buy an Omi if your Pendant is dying, or if you don't want your setup to depend o
 |---|---|---|
 | Can you buy it new? | No | Yes |
 | Price | Not sold | $109 to $129 on sale, $179 list |
-| Support | Promised through 2026 | Current product, one-year warranty |
+| Support | Promised through 2026 | Current product, limited one-year warranty |
 | Your own apps | Through Omi's app | Yes |
-| Battery | Not listed anymore | 2 to 3 days, per Omi |
+| Battery | Not listed anymore | 2 to 3 days per Omi's store, about a day per its hardware guide |
 
 ## The lesson for your next one
 

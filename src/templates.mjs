@@ -57,7 +57,7 @@ ${body}
 <footer class="foot"><div class="wrap footgrid">
 <div><a class="logo" href="/">Omi Developer</a>
 <p>Made by ${site.author}. This isn’t an official Omi site.</p>
-<p>Omi pays us. When you buy through a Buy Omi link, we earn a commission. It doesn’t change your price.</p>
+<p class="paid">I earn a commission if you buy through my link.</p>
 <p>Photos and product images: Based Hardware, MIT License.</p></div>
 <nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a></nav>
 <nav aria-label="Guides"><h2>Guides</h2><a href="/blog/omi-with-claude">Omi with Claude</a><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/blog/omi-with-plaud">Omi with a Plaud</a></nav>
@@ -76,8 +76,9 @@ const copyBtn = (slug, cls = 'btn ghost') => `<button class="${cls}" type="butto
 const promptSource = (a) => `<textarea id="p-${a.slug}" hidden readonly>${esc(a.prompt)}</textarea>`;
 
 const buyBand = (page) => `<section class="buy" id="buy"><figure role="img" aria-label="Open Omi box with the pendant, cord, case and charger"></figure>
-<div class="t"><h2>Omi is ${omi.low}</h2><p class="p">Regular price ${omi.list}. The free plan is included.</p>${buy(page, 'buy-band')}
-<p class="fine">Paid link. We earn a commission. <a href="/blog/omi-cost">See what the first year costs</a></p></div></section>`;
+<div class="t"><h2>Omi is ${omi.low}</h2><p class="p">Regular price ${omi.list}. The free plan costs nothing, and buying doesn’t start a subscription.</p>${buy(page, 'buy-band')}
+<p class="paid">I earn a commission if you buy through my link.</p>
+<p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div></section>`;
 
 const signupForm = `<form class="signup" action="/api/subscribe" method="post" novalidate>
 <label for="email">Email address</label>
@@ -100,7 +101,7 @@ const homeFaq = [
   { q: 'What is Omi?', a: 'Omi is a small wearable that listens to your conversations and turns them into transcripts, summaries and to-dos in an app on your phone. It can also run apps on what was said.' },
   { q: 'Do I need the pendant to use these apps?', a: 'No. The Omi app is free and can record with your phone. You can copy a prompt into it today and buy a pendant later, or never.' },
   { q: 'Are the apps free?', a: 'Yes. Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here.' },
-  { q: 'Is this the official Omi site?', a: 'No. Omi Developer is made by Ethan Kawough. Omi pays us a commission when you buy through our links. The official site is omi.me.' },
+  { q: 'Is this the official Omi site?', a: 'No. Omi Developer is made by Ethan Kawough. The official site is omi.me.' },
   { q: 'Is it legal to record people with Omi?', a: 'It depends on where you are. Some states require everyone in a private conversation to agree. Tell people you are recording, and check the rules where you work.' },
 ];
 
@@ -111,7 +112,7 @@ export function home({ apps, posts }) {
   const body = `<div class="hero"><img src="/img/pendant.webp" alt="Omi pendant in brushed metal on a black cord, with a blue light in the center" width="1383" height="1383" fetchpriority="high"><div class="wrap">
 <h1><span>Spoken</span> <span>Written</span></h1>
 <div class="pair"><p><small>You say</small>“${esc(live[0].said[1])}”</p><p><small>You get</small>Budget: up to $650,000 if the roof is newer</p></div>
-<div class="call"><p>Omi is a wearable that records your conversations. Our free apps turn them into the notes your job needs.</p><div class="acts"><a class="btn" href="#apps">Get the free apps</a>${buy('home', 'hero', 'Buy Omi', 'btn ghost')}</div></div>
+<div class="call"><p>Omi is a wearable that records your conversations. Our free apps turn them into the notes your job needs.</p><div><div class="acts"><a class="btn" href="#apps">Get the free apps</a>${buy('home', 'hero', 'Buy Omi', 'btn ghost')}</div><p class="paid">I earn a commission if you buy through my link.</p></div></div>
 </div></div>
 
 <section class="wrap block" id="apps"><div class="head"><h2>Pick your job, copy the app</h2><p>Each app is a prompt. Paste it into the Omi app and it runs after every conversation. It works with the pendant or just your phone.</p></div>
@@ -122,7 +123,7 @@ export function home({ apps, posts }) {
 <section class="wrap block why"><h2>Put it on and just talk</h2><ul>
 <li><h3>It’s already on</h3><p>No button to press and nothing to remember. You wear it, you talk, and the notes are waiting.</p></li>
 <li><h3>The notes come out your way</h3><p>Write what you want in plain words, or copy one of our free apps. No code.</p></li>
-<li><h3>You can send it back</h3><p>Omi lists a 30-day return window, a one-year warranty and 2 to 3 days on a charge.</p></li></ul></section>
+<li><h3>There’s a return window</h3><p>You have 30 days to ask Omi for a return. You pay the return shipping, and there’s a limited one-year warranty.</p></li></ul></section>
 
 ${buyBand('home')}
 
@@ -205,7 +206,7 @@ export function post(p, { posts }) {
 <p class="by">By ${site.author}. Updated <time datetime="${p.updated}">${longDate(p.updated)}</time>.</p></div></header>
 <div class="wrap reading"><aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul>${p.toc.map((h) => `<li><a href="#${h.id}">${h.html}</a></li>`).join('')}</ul></nav></aside>
 <div class="prose"><div class="answer"><h2>The short answer</h2><p>${esc(p.answer)}</p></div>
-<p class="fine">Buy Omi links on this page are paid links. We earn a commission. It doesn’t change your price.</p>
+<p class="paid">I earn a commission if you buy through my link.</p>
 ${p.html}
 <h2 id="questions">Questions</h2>${faqHtml(p.faq)}
 <h2 id="sources">Sources</h2><p>Checked ${longDate(p.updated)}.</p><ul class="sources">${p.sources.map(([l, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(l)}</a></li>`).join('')}</ul></div></div></article>
