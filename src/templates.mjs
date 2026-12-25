@@ -76,8 +76,8 @@ const copyBtn = (slug, cls = 'btn ghost') => `<button class="${cls}" type="butto
 const promptSource = (a) => `<textarea id="p-${a.slug}" hidden readonly>${esc(a.prompt)}</textarea>`;
 
 const buyBand = (page) => `<section class="band gold"><div class="wrap split">
-<div><h2>Get an Omi</h2><p class="big">${omi.sale} on sale, ${omi.list} list. The free plan is included.</p>
-<p>That’s the price we saw on ${omi.checkedText}. Another page on Omi’s site, omi.me/pages/product, showed ${omi.low} that day, so compare before you pay.</p></div>
+<div><h2>Get an Omi</h2><p class="big">${omi.low} on the page we link to, ${omi.list} list. The free plan is included.</p>
+<p>We checked on ${omi.checkedText}. Omi’s home page showed ${omi.sale} that day, so look at the total before you pay.</p></div>
 <div class="buyside">${buy(page, 'buy-band', 'Buy Omi', 'btn wide')}<p class="fine">Paid link. We earn a commission. It doesn’t change your price.</p><p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div>
 </div></section>`;
 

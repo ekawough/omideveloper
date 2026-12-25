@@ -10,7 +10,7 @@ export const site = {
 
 // The one place the referral link is set. The coupon code is not a ref value, so it never goes here.
 export const affiliate = {
-  base: 'https://www.omi.me/',
+  base: 'https://www.omi.me/pages/product', // Omi's $109 page. Its tracker picks up the ref here too.
   ref: 'ETHAN.OMI.DEVELOPER',
 };
 export const omiLink = (page, spot) =>
@@ -21,8 +21,8 @@ export const omi = {
   checked: '2026-12-24',
   checkedText: 'December 24, 2026',
   list: '$179',
-  sale: '$129',
-  low: '$109',
+  sale: '$129', // home page
+  low: '$109', // the page our links open
   proMonth: '$29.99',
   proYear: '$269.91',
 };

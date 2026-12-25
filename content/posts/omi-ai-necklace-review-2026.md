@@ -5,7 +5,7 @@ description: "An Omi app developer's review of the Omi pendant: what it does, wh
 kind: Review
 date: 2026-04-25
 updated: 2026-12-24
-answer: "Omi is worth buying if you talk to people for a living and hate writing it up afterward. It costs $129 on sale as of December 24, 2026, works on a free plan, and lets you run your own apps on your conversations. Skip it if most of your talking happens on phone calls, or if the people around you won't agree to be recorded."
+answer: "Omi is worth buying if you talk to people for a living and hate writing it up afterward. It costs $109 to $129 on sale as of December 24, 2026, works on a free plan, and lets you run your own apps on your conversations. Skip it if most of your talking happens on phone calls, or if the people around you won't agree to be recorded."
 faq:
   - q: Is the Omi necklace worth it in 2026?
     a: "Yes, if you have a lot of in-person conversations and need notes, tasks or follow-ups from them. If you mostly take phone calls, it is a weaker fit, because Omi does not record calls inside your phone app."
@@ -35,12 +35,12 @@ Then you can ask it questions. "What did the roofer say about the deck?" is a no
 
 | | Price on December 24, 2026 |
 |---|---|
-| Omi pendant | $129 on sale, $179 list |
+| Omi pendant | $109 to $129 on sale, $179 list |
 | Free plan | $0 |
 | Pro, monthly | $29.99 |
 | Pro, yearly | $269.91 |
 
-One of Omi's own pages showed $109 the same day, so look at the price at checkout before you pay. There's more on this in [what Omi really costs](/blog/omi-cost).
+Omi's home page showed $129 and another of its pages showed $109. Our Buy Omi links go to the $109 page. Look at the total at checkout before you pay. There's more on this in [what Omi really costs](/blog/omi-cost).
 
 ## What's good about it
 

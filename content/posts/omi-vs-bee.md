@@ -5,10 +5,10 @@ description: "Omi vs Bee compared on price, subscription, battery and what you c
 kind: Comparison
 date: 2026-04-25
 updated: 2026-12-24
-answer: "Buy Bee if you want the lower price and a finished consumer product. Bee Eclipse is $84.99 and Bee lists a 3-week battery. Buy Omi if you want to decide what your notes look like, run your own apps, or connect your conversations to Claude or ChatGPT. Omi is $129 on sale."
+answer: "Buy Bee if you want the lower price and a finished consumer product. Bee Eclipse is $84.99 and Bee lists a 3-week battery. Buy Omi if you want to decide what your notes look like, run your own apps, or connect your conversations to Claude or ChatGPT. Omi is $109 to $129 on sale."
 faq:
   - q: Is Bee cheaper than Omi?
-    a: "Yes. Bee Eclipse was $84.99 and Omi was $129 on sale on December 24, 2026. Bee says some features require a Bee Pro subscription, so compare the total cost."
+    a: "Yes. Bee Eclipse was $84.99 and Omi was $109 to $129 on sale on December 24, 2026. Bee says some features require a Bee Pro subscription, so compare the total cost."
   - q: Who owns Bee?
     a: "Amazon. Bee's website carries an Amazon copyright and its Buy links go to Amazon."
   - q: Can you make your own apps on Omi?
@@ -27,7 +27,7 @@ Both of these listen to your day and hand you summaries and to-dos. The differen
 
 | | Omi | Bee |
 |---|---|---|
-| Price | $129 on sale, $179 list | Eclipse $84.99 |
+| Price | $109 to $129 on sale, $179 list | Eclipse $84.99 |
 | Cheaper model | None | Frontier Edition, $52.49 |
 | How you carry it | On a cord, or a wrist band sold separately | Eclipse attaches to the back of your phone |
 | Paid plan | Pro, $29.99 a month or $269.91 a year | Bee Pro, reported at $11.99 a month |

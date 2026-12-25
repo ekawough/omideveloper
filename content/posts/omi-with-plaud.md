@@ -12,7 +12,7 @@ faq:
   - q: Do I need to buy an Omi if I have a Plaud?
     a: "Not to try Omi's app. The app is free. Connect your Plaud, record one full conversation, and check the result."
   - q: Which is cheaper, Omi or Plaud?
-    a: "Omi's pendant was cheaper on December 24, 2026: $129 on sale against $159 for a Plaud Note or NotePin. Plaud's yearly plan was cheaper: $99.99 against $269.91 for Omi Pro."
+    a: "Omi's pendant was cheaper on December 24, 2026: $109 to $129 on sale against $159 for a Plaud Note or NotePin. Plaud's yearly plan was cheaper: $99.99 against $269.91 for Omi Pro."
 sources:
   - ["Omi help: third-party devices", "https://help.omi.me/en/articles/13149904-third-party-devices"]
   - ["Omi: using its app with other wearables", "https://www.omi.me/blogs/articles/can-i-use-omi-s-app-with-other-ai-wearables-i-already-own"]
@@ -27,7 +27,7 @@ If you own a Plaud, read the second half first. You might not need to buy anythi
 | | Omi | Plaud |
 |---|---|---|
 | How it records | All day while you wear it | When you press record |
-| Device | $129 on sale, $179 list | Note $159, NotePin $159, NotePin S $179 |
+| Device | $109 to $129 on sale, $179 list | Note $159, NotePin $159, NotePin S $179 |
 | Free plan | Yes, with later transcripts | 300 minutes a month |
 | Paid plan | $29.99 a month or $269.91 a year | Pro, $17.99 a month or $99.99 a year, 1,200 minutes |
 | Your own prompt apps | Yes | Through its own templates |

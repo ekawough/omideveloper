@@ -51,14 +51,14 @@ Then record a whole conversation and read it back. A device that pairs isn't the
 
 ## Step 3: Decide if you need new hardware
 
-If your Pendant works with Omi's app, keep using it. You just saved $129.
+If your Pendant works with Omi's app, keep using it. You just saved yourself $109 or more.
 
 Buy an Omi if your Pendant is dying, or if you don't want your setup to depend on a product nobody sells anymore.
 
 | | Limitless Pendant | Omi |
 |---|---|---|
 | Can you buy it new? | No | Yes |
-| Price | Not sold | $129 on sale, $179 list |
+| Price | Not sold | $109 to $129 on sale, $179 list |
 | Support | Promised through 2026 | Current product, one-year warranty |
 | Your own apps | Through Omi's app | Yes |
 | Battery | Not listed anymore | 2 to 3 days, per Omi |

@@ -5,12 +5,12 @@ description: "Bee is the one to buy new under $100. Omi costs more than that, an
 kind: Roundup
 date: 2026-04-25
 updated: 2026-12-24
-answer: "If your limit is $100, buy a Bee. Bee Eclipse is $84.99 and the Frontier Edition is $52.49. Omi is not under $100: it was $129 on sale when we checked on December 24, 2026. Limitless no longer sells its Pendant. The free option is the Omi app on the phone you already have."
+answer: "If your limit is $100, buy a Bee. Bee Eclipse is $84.99 and the Frontier Edition is $52.49. Omi is not under $100: it was $109 to $129 on sale, depending on the page, when we checked on December 24, 2026. Limitless no longer sells its Pendant. The free option is the Omi app on the phone you already have."
 faq:
   - q: What is the best AI pendant under $100?
     a: "Bee Eclipse, at $84.99 on December 24, 2026. It's made by Amazon and lists a 3-week battery. It attaches to the back of your phone with a magnet, so it isn't a necklace. Some features need a Bee Pro subscription."
   - q: Is Omi under $100?
-    a: "No. Omi was $129 on sale, with a $179 list price, on December 24, 2026. One Omi page showed $109 the same day."
+    a: "Not quite. On December 24, 2026 Omi's site showed $129 on its home page and $109 on another page, with a $179 list price."
   - q: Can I try this without buying a pendant?
     a: "Yes. The Omi app works with just your phone, so you can test the idea for free first."
 sources:
@@ -30,7 +30,7 @@ An older version of this page ranked Omi first at $79. That price is gone, so th
 | Omi app, phone only | Free | Yes | Finding out if you'd use this at all |
 | Bee Eclipse | $84.99 | Yes | Long battery, both sides of calls |
 | Bee Frontier Edition | $52.49 | Yes | The cheapest way in |
-| Omi pendant | $129 on sale | No | Custom notes and your own apps |
+| Omi pendant | $109 to $129 on sale | No | Custom notes and your own apps |
 | Plaud NotePin | $159 | No | Meeting recordings you start yourself |
 | Limitless Pendant | Not sold | No | Nobody new |
 
@@ -50,7 +50,7 @@ Watch the subscription. Bee says select features require Bee Pro, and it doesn't
 
 ## A little over: Omi
 
-Omi costs $129 on sale. You're paying the extra for control. You can write your own prompts, install other people's apps, and connect it to other tools. If you don't care about any of that, save the difference and get the Bee.
+Omi costs $109 to $129 on sale. You're paying the extra for control. You can write your own prompts, install other people's apps, and connect it to other tools. If you don't care about any of that, save the difference and get the Bee.
 
 I earn a commission on Omi and nothing on Bee. At this budget, Bee is still the answer.
 

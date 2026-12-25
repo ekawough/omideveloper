@@ -35,7 +35,7 @@ await put('llms.txt', `# ${site.name}
 
 > ${site.description} Independent, run by ${site.author}, and not affiliated with Omi beyond its affiliate program: the site earns a commission on Omi sales.
 
-Omi price on ${omi.checkedText}: ${omi.sale} on sale, ${omi.list} list, with a free plan. Omi Pro: ${omi.proMonth} a month or ${omi.proYear} a year.
+Omi price on ${omi.checkedText}: ${omi.low} to ${omi.sale} on sale, ${omi.list} list, with a free plan. Omi Pro: ${omi.proMonth} a month or ${omi.proYear} a year.
 
 ## Free Omi apps
 
