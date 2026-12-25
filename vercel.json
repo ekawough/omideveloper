@@ -1,31 +1,64 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/showing-notes/:path*", "destination": "https://connect.omideveloper.com/showing-notes/:path*" },
-    { "source": "/tesla-connect", "destination": "/tesla-connect/index.html" }
-  ],
-  "headers": [
+  "redirects": [
     {
-      "source": "/guide",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-        { "key": "Pragma", "value": "no-cache" }
-      ]
+      "source": "/showing-notes",
+      "destination": "/apps/showing-notes",
+      "permanent": true
+    },
+    {
+      "source": "/plaud",
+      "destination": "/blog/omi-with-plaud",
+      "permanent": true
     },
     {
       "source": "/plaud-guide",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-        { "key": "Pragma", "value": "no-cache" }
-      ]
+      "destination": "/blog/omi-with-plaud",
+      "permanent": true
     },
     {
       "source": "/subscriptions-guide",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
-        { "key": "Pragma", "value": "no-cache" }
-      ]
+      "destination": "/blog/omi-cost",
+      "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/blog/make-an-omi-app",
+      "permanent": true
+    },
+    {
+      "source": "/omi-ai-review-2026",
+      "destination": "/blog/omi-ai-necklace-review-2026",
+      "permanent": true
+    },
+    {
+      "source": "/omi-for-sales-reps",
+      "destination": "/apps/sales-signal",
+      "permanent": true
+    },
+    {
+      "source": "/omi-discount-code-2026",
+      "destination": "/blog/omi-cost",
+      "permanent": true
+    },
+    {
+      "source": "/blog/omi-vs-bee",
+      "destination": "/blog/omi-ai-necklace-review-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-pendant-under-100",
+      "destination": "/blog/omi-cost",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/showing-notes/:path+",
+      "destination": "https://connect.omideveloper.com/showing-notes/:path+"
     }
   ]
 }
