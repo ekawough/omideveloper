@@ -1,4 +1,2 @@
-export const mark = (size = 32) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#050714"/><path d="M17 15h24v8H26v5.500h12.500v7.500H26V41h15v8H17z" fill="#fff"/><circle cx="49" cy="44.500" r="4.700" fill="#00E5A0"/></svg>`;
-
-// Our own drawing of a round pendant on a cord. Not a product photo.
-export const pendant = `<svg class="pendant" viewBox="0 0 320 250" aria-hidden="true"><path d="M28 0C56 78 104 128 150 150M292 0C264 78 216 128 170 150" fill="none" stroke="#050714" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="152" r="13" fill="none" stroke="#050714" stroke-width="6"/><circle cx="160" cy="203" r="44" fill="#050714"/><circle cx="160" cy="203" r="33" fill="none" stroke="#2A2F48" stroke-width="2"/><circle class="led" cx="160" cy="203" r="6" fill="#FBBF24"/></svg>`;
+// A round pendant with its light on.
+export const mark = (size = 32) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17181b"/><circle cx="32" cy="32" r="19" fill="#8b929c"/><circle cx="32" cy="32" r="14.5" fill="#3a3d43"/><circle cx="32" cy="32" r="4" fill="#5b8cff"/></svg>`;

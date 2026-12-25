@@ -58,4 +58,4 @@ Counts are taps on a buy link. They hold nothing about who tapped.
 - `connect.omideveloper.com` runs the Tesla sign-in and the hosted Showing Notes webhook. `/showing-notes/*` is passed through to it.
 - `/tesla-connect` is the page Tesla's sign-in returns to. Keep that address.
 - `/sales-signal` is an unlisted page with its own code in `public/sales-signal`.
-- Share images and icons in `public/` are generated and committed. The fonts are Familjen Grotesk and Inter, both under the SIL Open Font License.
+- Share images and icons in `public/` are generated and committed. The font is Instrument Sans (SIL Open Font License). Pendant and box images are by Based Hardware (MIT License).
