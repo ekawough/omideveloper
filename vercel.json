@@ -43,6 +43,16 @@
       "source": "/omi-discount-code-2026",
       "destination": "/blog/omi-cost",
       "permanent": true
+    },
+    {
+      "source": "/blog/omi-vs-bee",
+      "destination": "/blog/omi-ai-necklace-review-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-pendant-under-100",
+      "destination": "/blog/omi-cost",
+      "permanent": true
     }
   ],
   "rewrites": [

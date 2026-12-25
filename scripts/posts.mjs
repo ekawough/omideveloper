@@ -26,7 +26,7 @@ export async function loadPosts() {
       .replaceAll('<pre>', '<pre tabindex="0">');
     return { slug: file.replace('.md', ''), ...curlDeep(YAML.parse(front)), markdown: markdown.trim(), html: curlHtml(html), toc: toc.map((h) => ({ ...h, html: curlHtml(h.html) })) };
   }));
-  const lead = ['make-an-omi-app', 'omi-ai-necklace-review-2026', 'omi-cost'];
+  const lead = ['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'omi-with-plaud', 'omi-ai-necklace-review-2026', 'omi-cost'];
   const rank = (p) => (lead.includes(p.slug) ? lead.indexOf(p.slug) : 99);
   return posts.sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

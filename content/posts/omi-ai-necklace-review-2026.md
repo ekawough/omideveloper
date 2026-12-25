@@ -48,7 +48,7 @@ Omi's home page showed $129 and another of its pages showed $109. Our Buy Omi li
 
 **You can change what it gives you.** This is the big one for me. A buyer's agent and an HVAC tech need different notes from a conversation. On Omi, each of them can write a prompt that says exactly what to pull out. It takes a few minutes and no code. [Here's how](/blog/make-an-omi-app).
 
-**It's open.** The software and the hardware designs are open source. Developers get webhooks, chat tools and a server that lets Claude or ChatGPT search your conversations.
+**It's open.** The software and the hardware designs are open source. Developers get webhooks, chat tools and a connection that lets [Claude](/blog/omi-with-claude) or [ChatGPT](/blog/omi-with-chatgpt) search your conversations.
 
 **You can send it back.** Omi lists a 30-day return window and a one-year warranty.
 
@@ -72,7 +72,6 @@ Omi's home page showed $129 and another of its pages showed $109. Our Buy Omi li
 
 - Anyone whose conversations are mostly phone calls.
 - Anyone who works where recording isn't allowed.
-- Anyone who wants the cheapest pendant. [Bee costs less](/blog/omi-vs-bee).
 
 ## What changed in this review
 

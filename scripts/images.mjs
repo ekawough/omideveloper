@@ -12,7 +12,7 @@ const posts = await loadPosts();
 const tone = { mint: '#00E5A0', gold: '#FBBF24', pale: '#E3FBF2', night: '#00E5A0' };
 const kind = { Tutorial: 'gold', Guide: 'gold', Review: 'mint', Comparison: 'mint', Roundup: 'mint' };
 const cards = [
-  ['home', 'Talk all day. Let Omi write it up.', 'mint'], ['apps', 'Free apps for Omi', 'mint'], ['reviews', 'Omi reviews and comparisons', 'mint'], ['blog', 'Omi tutorials, prices and comparisons', 'gold'],
+  ['home', 'Talk all day. Let Omi write it up.', 'mint'], ['apps', 'Free apps for Omi', 'mint'], ['reviews', 'Omi reviews', 'mint'], ['blog', 'Omi guides', 'gold'],
   ...apps.map((a) => [`app-${a.slug}`, `${a.name} for Omi`, a.tone]), ...posts.map((p) => [p.slug, p.title, kind[p.kind]]),
 ];
 await mkdir('public/og', { recursive: true });

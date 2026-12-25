@@ -57,8 +57,8 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap footgrid">
 <div><a class="logo" href="/">${mark(34)}<span>Omi Developer</span></a>
-<p>An independent site by ${site.author}. Not run by Omi, and not an official Omi channel.</p>
-<p>Links that say Buy Omi are paid links. If you buy through one, we earn a commission. It doesn’t change your price.</p></div>
+<p>Made by ${site.author}. This isn’t an official Omi site.</p>
+<p>Omi pays us. When you buy through a Buy Omi link, we earn a commission. It doesn’t change your price.</p></div>
 <nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a></nav>
 <nav aria-label="Read"><h2>Read</h2><a href="/blog/omi-ai-necklace-review-2026">Omi review</a><a href="/blog/omi-cost">What Omi costs</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/feed.xml">RSS feed</a></nav>
 <nav aria-label="More"><h2>More</h2><a href="${site.instagram}" rel="noopener">Instagram</a><a href="${site.github}" rel="noopener">GitHub</a><a href="/privacy">Privacy</a></nav>
@@ -76,9 +76,8 @@ const copyBtn = (slug, cls = 'btn ghost') => `<button class="${cls}" type="butto
 const promptSource = (a) => `<textarea id="p-${a.slug}" hidden readonly>${esc(a.prompt)}</textarea>`;
 
 const buyBand = (page) => `<section class="band gold"><div class="wrap split">
-<div><h2>Get an Omi</h2><p class="big">${omi.low} on the page we link to, ${omi.list} list. The free plan is included.</p>
-<p>We checked on ${omi.checkedText}. Omi’s home page showed ${omi.sale} that day, so look at the total before you pay.</p></div>
-<div class="buyside">${buy(page, 'buy-band', 'Buy Omi', 'btn wide')}<p class="fine">Paid link. We earn a commission. It doesn’t change your price.</p><p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div>
+<div><h2>Get an Omi</h2><p class="big">${omi.low}. Regular price ${omi.list}. The free plan is included.</p></div>
+<div class="buyside">${buy(page, 'buy-band', 'Buy Omi', 'btn wide')}<p class="fine">Paid link. Sale price can change.</p><p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div>
 </div></section>`;
 
 const signup = `<section class="band pale"><div class="wrap split">
@@ -99,7 +98,7 @@ const homeFaq = [
   { q: 'What is Omi?', a: 'Omi is a small wearable that listens to your conversations and turns them into transcripts, summaries and to-dos in an app on your phone. It can also run apps on what was said.' },
   { q: 'Do I need the pendant to use these apps?', a: 'No. The Omi app is free and can record with your phone. You can copy a prompt into it today and buy a pendant later, or never.' },
   { q: 'Are the apps free?', a: 'Yes. Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here.' },
-  { q: 'Is this the official Omi site?', a: 'No. Omi Developer is an independent site. We earn a commission if you buy an Omi through our links. The official site is omi.me.' },
+  { q: 'Is this the official Omi site?', a: 'No. Omi Developer is made by Ethan Kawough. Omi pays us a commission when you buy through our links. The official site is omi.me.' },
   { q: 'Is it legal to record people with Omi?', a: 'It depends on where you are. Some states require everyone in a private conversation to agree. Tell people you are recording, and check the rules where you work.' },
 ];
 
@@ -125,15 +124,16 @@ ${live.map((a, i) => `<div class="sheet" role="tabpanel" id="d-${a.slug}" aria-l
 <section class="band night" id="reviews"><div class="wrap"><div class="head"><h2>Before you buy one</h2><p>We earn money when you buy an Omi. We’ll still tell you when to skip it.</p></div>
 <ul class="verdicts">
 <li><h3><a href="/blog/omi-ai-necklace-review-2026">Omi review</a></h3><p>Buy it if you talk to people in person all day. Skip it if most of your talking is on the phone.</p></li>
-<li><h3><a href="/blog/omi-vs-bee">Omi vs Bee</a></h3><p>Bee is cheaper and lasts longer on a charge. Omi lets you decide what your notes look like.</p></li>
-<li><h3><a href="/blog/omi-with-plaud">Omi vs Plaud</a></h3><p>Own a Plaud already? Try it with the free Omi app before you spend anything.</p></li>
+<li><h3><a href="/blog/omi-with-claude">Omi with Claude</a></h3><p>Ask Claude about anything you’ve said out loud.</p></li>
+<li><h3><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a></h3><p>Turn a day of conversations into follow-ups.</p></li>
+<li><h3><a href="/blog/omi-with-plaud">Omi with a Plaud</a></h3><p>Own a Plaud already? It works with the free Omi app.</p></li>
 <li><h3><a href="/blog/omi-vs-limitless">Leaving Limitless</a></h3><p>You can’t buy a new Limitless Pendant. Yours may still work with Omi’s app.</p></li>
 </ul><p class="after"><a href="/reviews">Read all the reviews</a></p></div></section>
 
 ${buyBand('home')}
 
 <section class="wrap block"><div class="head"><h2>From the blog</h2></div>
-<ul class="posts">${['make-an-omi-app', 'omi-webhook-tutorial', 'omi-cost'].map((s) => postRow(by(s))).join('')}</ul>
+<ul class="posts">${['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'omi-cost'].map((s) => postRow(by(s))).join('')}</ul>
 <p class="after"><a href="/blog">See every post</a></p></section>
 
 <section class="wrap block narrow"><h2>Questions</h2>${faqHtml(homeFaq)}</section>
@@ -180,24 +180,23 @@ ${buyBand(`app-${a.slug}`)}
 
 export function reviews({ posts }) {
   const list = posts.filter((p) => p.kind !== 'Tutorial');
-  const body = `<section class="pagehead"><div class="wrap"><h1>Omi reviews and comparisons</h1><p class="lead">What each one is good at, what it costs, and who should buy something else. We build for Omi and earn a commission on it, so weigh our opinion with that in mind.</p></div></section>
+  const body = `<section class="pagehead"><div class="wrap"><h1>Omi reviews</h1><p class="lead">What Omi does well, what it costs, and what it won’t do. We build for Omi and Omi pays us a commission, so weigh our opinion with that in mind.</p></div></section>
 <section class="wrap block"><h2>The short version</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Which one to get"><table><thead><tr><th>If you</th><th>Get</th><th>Why</th></tr></thead><tbody>
 <tr><td>Aren’t sure you’d use one</td><td>The free Omi app</td><td>It records with the phone you have</td></tr>
 <tr><td>Meet people in person and want notes your way</td><td><a href="/blog/omi-ai-necklace-review-2026">Omi</a></td><td>You write the instructions</td></tr>
-<tr><td>Want the lowest price or the longest battery</td><td><a href="/blog/omi-vs-bee">Bee</a></td><td>$84.99, and a 3-week battery per Bee</td></tr>
-<tr><td>Want to press record yourself</td><td><a href="/blog/omi-with-plaud">Plaud</a></td><td>Nothing gets captured by accident</td></tr>
+<tr><td>Already own a Plaud</td><td><a href="/blog/omi-with-plaud">Omi’s free app</a></td><td>It works with the Plaud Note and NotePin</td></tr>
 <tr><td>Own a Limitless Pendant</td><td><a href="/blog/omi-vs-limitless">Keep it for now</a></td><td>Try it with Omi’s app first</td></tr>
 </tbody></table></div><p class="fine">Prices checked ${omi.checkedText}.</p></section>
 <section class="wrap block"><h2>Read the full ones</h2><ul class="posts">${list.map(postRow).join('')}</ul></section>
 ${buyBand('reviews')}`;
-  return layout({ path: '/reviews', page: 'reviews', image: 'reviews', title: 'Omi AI Reviews and Comparisons (2026)', description: 'Omi compared with Bee, Plaud and Limitless on price, battery and what you can do with your notes. Includes who should not buy an Omi.', body,
+  return layout({ path: '/reviews', page: 'reviews', image: 'reviews', title: 'Omi AI Reviews (2026): Is It Worth It?', description: 'What the Omi pendant does well, what it costs, what it won’t do, and how to use it with a Plaud or Limitless you already own.', body,
     graph: [org, person, crumbs([['Home', '/'], ['Reviews', '/reviews']])] });
 }
 
 export function blog({ posts }) {
-  const body = `<section class="pagehead"><div class="wrap"><h1>Blog</h1><p class="lead">Tutorials, prices and comparisons for Omi and the other wearables that listen.</p></div></section>
+  const body = `<section class="pagehead"><div class="wrap"><h1>Blog</h1><p class="lead">How to get more out of Omi, one short guide at a time.</p></div></section>
 <section class="wrap block"><ul class="posts">${posts.map(postRow).join('')}</ul></section>${signup}`;
-  return layout({ path: '/blog', page: 'blog', image: 'blog', title: 'Omi Blog: Tutorials, Prices and Comparisons', description: 'How to make an Omi app, what Omi costs, and how it compares with Bee, Plaud and Limitless. Each post lists its sources and the date we checked.', body,
+  return layout({ path: '/blog', page: 'blog', image: 'blog', title: 'Omi Guides: Claude, ChatGPT, Apps and Prices', description: 'How to make an Omi app, use Omi with Claude, ChatGPT or a Plaud, and what Omi costs. Each post lists its sources and the date we checked.', body,
     graph: [org, person, crumbs([['Home', '/'], ['Blog', '/blog']]), { '@type': 'Blog', url: url('/blog'), name: `${site.name} blog`, publisher: { '@id': orgId }, blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: url(`/blog/${p.slug}`), datePublished: p.date, dateModified: p.updated })) }] });
 }
 

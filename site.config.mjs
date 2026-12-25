@@ -3,7 +3,7 @@ export const site = {
   origin: 'https://www.omideveloper.com',
   name: 'Omi Developer',
   author: 'Ethan Kawough',
-  description: 'Free prompt apps for the Omi wearable, plus plain-spoken reviews, comparisons and tutorials from a developer who builds for it.',
+  description: 'Free prompt apps for the Omi wearable, plus plain-spoken guides and reviews from a developer who builds for it.',
   instagram: 'https://www.instagram.com/omi.developer',
   github: 'https://github.com/ekawough',
 };

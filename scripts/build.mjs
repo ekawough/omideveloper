@@ -33,7 +33,7 @@ for (const p of posts) {
 const list = (items) => items.join('\n');
 await put('llms.txt', `# ${site.name}
 
-> ${site.description} Independent, run by ${site.author}, and not affiliated with Omi beyond its affiliate program: the site earns a commission on Omi sales.
+> ${site.description} Made by ${site.author}. Not an official Omi site. Omi pays the site a commission on sales.
 
 Omi price on ${omi.checkedText}: ${omi.low} to ${omi.sale} on sale, ${omi.list} list, with a free plan. Omi Pro: ${omi.proMonth} a month or ${omi.proYear} a year.
 
@@ -54,6 +54,7 @@ const redirects = [
   ['/showing-notes', '/apps/showing-notes'], ['/plaud', '/blog/omi-with-plaud'], ['/plaud-guide', '/blog/omi-with-plaud'],
   ['/subscriptions-guide', '/blog/omi-cost'], ['/guide', '/blog/make-an-omi-app'],
   ['/omi-ai-review-2026', '/blog/omi-ai-necklace-review-2026'], ['/omi-for-sales-reps', '/apps/sales-signal'], ['/omi-discount-code-2026', '/blog/omi-cost'],
+  ['/blog/omi-vs-bee', '/blog/omi-ai-necklace-review-2026'], ['/blog/ai-pendant-under-100', '/blog/omi-cost'],
 ];
 await put('_redirects', list(redirects.flatMap(([a, b]) => (a === '/showing-notes' ? [`${a} ${b} 301`] : [`${a} ${b} 301`, `${a}/ ${b} 301`]))) + '\n');
 await put('_headers', `/*
