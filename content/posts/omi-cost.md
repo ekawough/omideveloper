@@ -1,0 +1,63 @@
+---
+title: "What Omi really costs: device, plans and the first year"
+seoTitle: "Omi Price 2026: Device, Free Plan and Pro Cost"
+description: "Omi is $129 on sale with a free plan. Pro is $29.99 a month or $269.91 a year. What you get, first-year totals, and how the discount works."
+kind: Guide
+date: 2026-12-24
+updated: 2026-12-24
+answer: "Omi costs $129 on sale, down from $179, and works on a free plan. With Pro, the first year comes to $398.91 if you pay yearly or $488.88 if you pay monthly. Prices were checked on omi.me on December 24, 2026."
+faq:
+  - q: How much does Omi cost?
+    a: "$129 on sale and $179 at list price, checked December 24, 2026. The sale price comes off automatically at checkout."
+  - q: Does Omi have a monthly fee?
+    a: "Only if you want Pro, which is $29.99 a month or $269.91 a year. Every Omi includes a free plan."
+  - q: Is there an Omi discount code?
+    a: "You don't need one for the sale price. Omi applies it automatically at checkout, and one of its own pages showed $109. We don't quote a code discount because we haven't been able to confirm an amount."
+sources:
+  - ["Omi product page", "https://www.omi.me/products/omi"]
+  - ["Omi FAQ", "https://www.omi.me/pages/learn-omi-faq"]
+  - ["Omi buy page", "https://www.omi.me/pages/product"]
+---
+
+There are two prices to think about: the pendant, which you pay once, and the plan, which you may not need.
+
+## The pendant
+
+Omi's list price is $179. On December 24, 2026 its home page and product page both showed $129, called it a limited-time price, and gave no end date. A different page, [omi.me/pages/product](https://www.omi.me/pages/product), showed $109 that day. We didn't go through checkout to confirm it.
+
+So don't trust a number in a blog post, including this one. Open the page and look at what checkout says.
+
+In the box you get the pendant, a chain, a silicone case and a charger. The wrist band is sold separately.
+
+## The plans
+
+| | Free | Pro |
+|---|---|---|
+| Price | $0 | $29.99 a month or $269.91 a year |
+| Transcripts | Ready later | Live |
+| Speaker names | No | Yes |
+| Questions you can ask Omi | 30 a month | 1,000 a month |
+
+You'll see older articles mention 1,200 free minutes or a $19 plan. Those are out of date.
+
+## Your first year
+
+| How you use it | Pendant | Plan | First year |
+|---|---|---|---|
+| Free plan | $129 | $0 | $129.00 |
+| Pro, paid yearly | $129 | $269.91 | $398.91 |
+| Pro, paid monthly | $129 | $359.88 | $488.88 |
+
+Paying yearly saves $89.97 over paying monthly. Don't do it on day one, though. Start free, and pay monthly for the first month you need Pro. Once you've used it for a full month, switch to yearly.
+
+## Do you need Pro?
+
+Stay on Free if you wear it for a few meetings a week and read the summary later that day.
+
+Get Pro if you wear it all day, if you need to know who said what, or if you use something that has to react while you're still talking.
+
+## About discounts
+
+The $129 sale price needs no code. If you buy through our link, Omi pays us a commission. That doesn't change your price.
+
+If you see a page promising a specific percent off with a code, check that the total actually changes at checkout.
