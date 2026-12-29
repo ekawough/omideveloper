@@ -238,7 +238,7 @@ ${signups ? `<h2>Email sign-up</h2><p>If you sign up, we store your email addres
 <h2>Cookies and tracking</h2><p>This site sets no cookies and runs no ad trackers.</p>
 <h2>Hosting</h2><p>Our host processes your IP address to deliver pages and block abuse.</p>
 <h2>The prompts</h2><p>You run our prompts inside your own Omi account. We never receive your recordings, transcripts or notes from them.</p>
-<h2>Tesla Connect</h2><p>If you link a car, the app stores your Tesla sign-in, encrypted, and a list of which commands ran. It doesn’t save what you say. To unlink, remove the app’s access in your Tesla account. Message us to delete what we stored.</p>
+<h2>Tesla Connect</h2><p>If you link a car, the app stores your Tesla sign-in, encrypted, and a list of which commands ran. It doesn’t save what you say. To unlink the car and delete that data, open Tesla Connect in Omi and tap Disconnect and delete my data.</p>
 <h2>Ask us</h2><p>To see or delete what we have about you, message <a href="${site.instagram}" rel="noopener">@omi.developer on Instagram</a>.</p>
 <p class="fine">Updated December 28, 2026.</p></div></div>`;
   return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: `What Omi Developer stores${signups ? ': your email if you sign up, and a daily count of buy link taps.' : ', and what Tesla Connect keeps if you link a car.'} No cookies and no ad trackers.`, body, graph: [org, person] });
