@@ -184,7 +184,7 @@ ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>What it sounds like</h2><div class="sheet car">${sheet(a, 'h3')}</div></section>
 <section class="shelf block" id="say"><div class="wrap split"><div><h2>What you can say</h2><p>Start with “Tesla” or “Hey Tesla.” You can ask for two things at once.</p></div>${rows(a.commands)}</div></section>
 <section class="wrap block split"><div><h2>How setup ${a.store ? 'works' : 'will work'}</h2><p>You do this once.</p></div><ol class="steps">${a.setup.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
-<section class="wrap block"><h2>Questions</h2>${faqHtml(a.faq)}<p class="after"><a href="/privacy/tesla-connect">Read the privacy policy</a></p></section>
+<section class="wrap block"><h2>Questions</h2>${faqHtml(a.faq)}<p class="after">Need help? Email <a href="mailto:${site.email}">${site.email}</a>, or <a href="/privacy/tesla-connect">read the privacy policy</a>.</p></section>
 ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>Other apps</h2><ul class="applist">${others.map(appRow).join('')}</ul></section>`;
   return layout({ path, page: `app-${a.slug}`, image: `app-${a.slug}`, title: `${a.name}: Voice Control for Tesla With Omi`, description: a.meta, body, graph });
@@ -241,7 +241,7 @@ ${signups ? `<h2>Email sign-up</h2><p>If you sign up, we store your email addres
 <h2>Hosting</h2><p>Our host processes your IP address to deliver pages and block abuse.</p>
 <h2>The prompts</h2><p>You run our prompts inside your own Omi account. We never receive your recordings, transcripts or notes from them.</p>
 <h2>Tesla Connect</h2><p>The Tesla app has <a href="/privacy/tesla-connect">its own privacy policy</a>. It lists what the app keeps, who sees it and how to delete it.</p>
-<h2>Ask us</h2><p>To see or delete what we have about you, message <a href="${site.instagram}" rel="noopener">@omi.developer on Instagram</a>.</p>
+<h2>Ask us</h2><p>To see or delete what we have about you, email <a href="mailto:${site.email}">${site.email}</a>.</p>
 <p class="fine">Updated December 28, 2026.</p></div></div>`;
   return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: `What Omi Developer stores${signups ? ': your email if you sign up, and a daily count of buy link taps.' : ', and what Tesla Connect keeps if you link a car.'} No cookies and no ad trackers.`, body, graph: [org, person] });
 }

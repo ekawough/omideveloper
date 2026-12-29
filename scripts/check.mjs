@@ -39,7 +39,7 @@ for (const f of files) {
       const target = fileFor(path);
       if (!target) bad(`broken link ${link}`);
       else if (hash && !ids[target]?.has(hash)) bad(`no section ${link}`);
-    } else if (!link.startsWith('https://')) bad(`link is not https: ${link}`);
+    } else if (link.startsWith('mailto:')) { if (link !== `mailto:${site.email}`) bad(`wrong email link ${link}`); } else if (!link.startsWith('https://')) bad(`link is not https: ${link}`);
   }
   for (const [tag, link] of html.matchAll(/<a [^>]*href="([^"]+)"[^>]*data-spot[^>]*>/g)) {
     const u = new URL(link.replaceAll('&amp;', '&'));
