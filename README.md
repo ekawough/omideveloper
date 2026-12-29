@@ -61,6 +61,7 @@ Counts are taps on a buy link. They hold nothing about who tapped.
 
 - `/showing-notes/*` is passed through to the old server at `connect.omideveloper.com`, which was down when last checked in December 2026.
 - Tesla Connect runs on its own server, from the `omi-connect-tesla` repository. Tesla's sign-in returns there, not here, so `/tesla-connect` just redirects to the app's page.
+- Tesla Connect's privacy policy is in `content/tesla-privacy.html`. It must match the one in the `omi-connect-tesla` repository, so change both together.
 - When Tesla Connect is public in the Omi app store, paste its link into `store` in `content/apps.mjs`. The pages then show an install button.
 - `/sales-signal` is an unlisted page with its own code in `public/sales-signal`.
 - Share images and icons in `public/` are generated and committed. The font is Instrument Sans (SIL Open Font License). Pendant and box images are by Based Hardware (MIT License).

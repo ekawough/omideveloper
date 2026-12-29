@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { site, omi, omiLink, signups } from '../site.config.mjs';
 
+const teslaPolicy = readFileSync(new URL('../content/tesla-privacy.html', import.meta.url), 'utf8');
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const url = (path) => site.origin + (path === '/' ? '/' : path);
@@ -182,7 +184,7 @@ ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>What it sounds like</h2><div class="sheet car">${sheet(a, 'h3')}</div></section>
 <section class="shelf block" id="say"><div class="wrap split"><div><h2>What you can say</h2><p>Start with “Tesla” or “Hey Tesla.” You can ask for two things at once.</p></div>${rows(a.commands)}</div></section>
 <section class="wrap block split"><div><h2>How setup ${a.store ? 'works' : 'will work'}</h2><p>You do this once.</p></div><ol class="steps">${a.setup.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
-<section class="wrap block"><h2>Questions</h2>${faqHtml(a.faq)}</section>
+<section class="wrap block"><h2>Questions</h2>${faqHtml(a.faq)}<p class="after"><a href="/privacy/tesla-connect">Read the privacy policy</a></p></section>
 ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>Other apps</h2><ul class="applist">${others.map(appRow).join('')}</ul></section>`;
   return layout({ path, page: `app-${a.slug}`, image: `app-${a.slug}`, title: `${a.name}: Voice Control for Tesla With Omi`, description: a.meta, body, graph });
@@ -238,10 +240,19 @@ ${signups ? `<h2>Email sign-up</h2><p>If you sign up, we store your email addres
 <h2>Cookies and tracking</h2><p>This site sets no cookies and runs no ad trackers.</p>
 <h2>Hosting</h2><p>Our host processes your IP address to deliver pages and block abuse.</p>
 <h2>The prompts</h2><p>You run our prompts inside your own Omi account. We never receive your recordings, transcripts or notes from them.</p>
-<h2>Tesla Connect</h2><p>If you link a car, the app stores your Tesla sign-in, encrypted, and a list of which commands ran. It doesn’t save what you say. To unlink the car and delete that data, open Tesla Connect in Omi and tap Disconnect and delete my data.</p>
+<h2>Tesla Connect</h2><p>The Tesla app has <a href="/privacy/tesla-connect">its own privacy policy</a>. It lists what the app keeps, who sees it and how to delete it.</p>
 <h2>Ask us</h2><p>To see or delete what we have about you, message <a href="${site.instagram}" rel="noopener">@omi.developer on Instagram</a>.</p>
 <p class="fine">Updated December 28, 2026.</p></div></div>`;
   return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: `What Omi Developer stores${signups ? ': your email if you sign up, and a daily count of buy link taps.' : ', and what Tesla Connect keeps if you link a car.'} No cookies and no ad trackers.`, body, graph: [org, person] });
+}
+
+// The same policy the app shows at sign-up
+export function teslaPrivacy() {
+  const text = teslaPolicy.replace(/^<!--.*?-->\n/, '');
+  const cut = text.indexOf('<h2>');
+  const body = `<section class="pagehead"><div class="wrap"><p class="who">Tesla Connect for Omi</p><h1>Privacy Policy</h1><p>Last updated December 28, 2026</p>${text.slice(0, cut)}</div></section>
+<div class="wrap block"><div class="prose">${text.slice(cut)}</div></div>`;
+  return layout({ path: '/privacy/tesla-connect', page: 'privacy-tesla-connect', image: 'app-tesla-connect', title: 'Privacy Policy | Tesla Connect for Omi', description: 'What Tesla Connect for Omi keeps, what it doesn’t, who else is involved, and how to delete your data.', body, graph: [org, person] });
 }
 
 export function notFound() {

@@ -20,7 +20,7 @@ const pages = [
   ['/', t.home(data), omi.checked], ['/apps', t.appsIndex(data), omi.checked], ['/reviews', t.reviews(data), omi.checked], ['/blog', t.blog(data), omi.checked],
   ...apps.map((a) => [`/apps/${a.slug}`, t.appPage(a, data), omi.checked]),
   ...posts.map((p) => [`/blog/${p.slug}`, t.post(p, data), p.updated]),
-  ['/privacy', t.privacy(), omi.checked],
+  ['/privacy', t.privacy(), '2026-12-28'], ['/privacy/tesla-connect', t.teslaPrivacy(), '2026-12-28'],
 ];
 for (const [path, html] of pages) await put(path === '/' ? 'index.html' : `${path}.html`, html);
 await put('404.html', t.notFound());
