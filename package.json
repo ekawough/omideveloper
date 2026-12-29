@@ -1,0 +1,19 @@
+{
+  "name": "omideveloper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "npm run build && node scripts/check.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "images": "node scripts/images.mjs"
+  },
+  "devDependencies": {
+    "marked": "18.4.1",
+    "wrangler": "4.174.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  }
+}

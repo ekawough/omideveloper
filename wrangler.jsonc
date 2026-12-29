@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "omideveloper",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/showing-notes/*"]
+  },
+  // Create it with `npx wrangler d1 create omideveloper`, then paste the id it prints as "database_id".
+  "d1_databases": [{ "binding": "DB", "database_name": "omideveloper", "migrations_dir": "migrations" }],
+  // 20 form posts or link counts per minute from one address
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }],
+  "observability": { "enabled": true }
+  // At launch, once omideveloper.com is on Cloudflare, add:
+  // "routes": [{ "pattern": "www.omideveloper.com", "custom_domain": true }]
+}
