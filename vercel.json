@@ -20,6 +20,11 @@
       "permanent": true
     },
     {
+      "source": "/tesla-connect",
+      "destination": "/apps/tesla-connect",
+      "permanent": true
+    },
+    {
       "source": "/subscriptions-guide",
       "destination": "/blog/omi-cost",
       "permanent": true

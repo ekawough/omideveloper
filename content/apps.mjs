@@ -1,5 +1,5 @@
 // status: 'prompt' = visitors copy the prompt and run it in their own Omi app today.
-//         'offline' = needs our server, and the server is not running.
+//         'testing' = runs on our own server and isn't public yet. Set `store` when it is.
 export const apps = [
   {
     slug: 'showing-notes', short: 'Real Estate Agents',
@@ -111,11 +111,29 @@ Do not give legal advice or predict an outcome.`,
   },
   {
     slug: 'tesla-connect', short: 'Tesla Owners',
-    meta: 'Control a Tesla by voice with an Omi wearable. What Tesla Connect does, its current status, and the public source code.',
-    name: 'Tesla Connect', status: 'offline', tone: 'night', who: 'Tesla owners',
-    line: 'Say \u201cTesla, unlock my car.\u201d It works through our server, and that server is down right now.',
-    intro: 'Tesla Connect lets you control a Tesla by voice through an Omi. You say \u201cTesla\u201d and a command, and the app sends it to your car. The server that links cars is not answering as of December 24, 2026, so new cars can\u2019t connect. The code is public if you want to run your own.',
-    commands: ['Unlock or lock the doors', 'Open the trunk or the frunk', 'Start or stop climate', 'Start or stop charging', 'Open the charge port', 'Honk the horn', 'Flash the lights to find your car'],
-    repo: 'https://github.com/ekawough/omi-connect-tesla',
+    meta: 'Tesla Connect is an Omi app for Tesla owners. Say a command out loud to unlock, warm up or charge your car. In testing now.',
+    name: 'Tesla Connect', status: 'testing', tone: 'night', who: 'Tesla owners',
+    store: '', // Paste the Omi app store link here once the app is public. The pages switch from "in testing" to an install button.
+    line: 'Say “Tesla, unlock my car.” Omi hears you and the app passes it to your car.',
+    intro: 'Tell your Tesla what to do and leave your phone in your pocket. You say “Tesla” and a command, Omi hears it, and Tesla Connect sends it to your car.',
+    testing: 'We rebuilt it in December 2026 and we’re testing it now. It isn’t in the Omi app store yet, so you can’t install it today.',
+    said: ['Tesla, unlock my car.', 'Tesla, set it to 72.', 'Tesla, charge to 80 percent.'],
+    got: [['Doors', 'Your car is unlocked'], ['Climate', 'Climate is set to 72 degrees'], ['Charging', 'Your charge limit is 80 percent']],
+    commands: [
+      ['Doors and trunks', 'Lock, unlock, open the trunk, pop the frunk'],
+      ['Climate', 'Warm up the car, set it to 72, defrost, turn on my seat heater'],
+      ['Charging', 'Start or stop charging, charge to 80 percent, open the charge port'],
+      ['Windows and Sentry', 'Vent or close the windows, turn Sentry Mode on or off'],
+      ['Find it', 'Honk, flash the lights'],
+      ['Check on it', 'How much battery do I have?'],
+    ],
+    setup: ['Install Tesla Connect in the Omi app.', 'Sign in on Tesla’s own site and choose what to allow.', 'Approve the app’s key for your car.', 'Say “Tesla” and a command.'],
+    faq: [
+      { q: 'Can someone else unlock my car by talking near me?', a: 'By default, only your voice can unlock, open or start the car. Omi decides whose voice it is, so teach it yours first. Voice matching can be fooled, so don’t treat it as a lock.' },
+      { q: 'Do you see my Tesla password?', a: 'No. You sign in on Tesla’s site. Tesla gives the app a pass that you can take back in your Tesla account, and we store it encrypted.' },
+      { q: 'Do you keep what I say?', a: 'No. The app saves which command ran, not your words.' },
+      { q: 'What if the car is asleep?', a: 'The app wakes it first. Tesla says that takes 10 to 60 seconds. An awake car skips that wait.' },
+      { q: 'Is this made by Tesla?', a: 'No. Tesla Connect is an independent app. Tesla doesn’t make it or endorse it.' },
+    ],
   },
 ];

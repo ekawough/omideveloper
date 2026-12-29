@@ -38,6 +38,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover
 .wrote{background:var(--paper);margin:0 .75rem .75rem;padding:1.3rem 1.25rem;display:flex;flex-direction:column}.wrote .btn{margin-top:1.5rem}
 .note{display:grid;gap:.85rem}.note dt{color:var(--dim)}.note dd{font-weight:600;line-height:1.35}
 
+.car{min-height:0!important}.head+.applist{margin-top:1.8rem}.head+.car{margin-top:2rem}.state{margin-top:1rem}.shelf .note{align-self:start}.follow{margin-top:1.4rem;max-width:26rem}
 .why{display:grid;gap:1.4rem}.why ul{list-style:none;display:grid;gap:1.4rem}.why li p{color:var(--dim);margin-top:.3rem;max-width:34rem}
 .buy{background:var(--dark);color:#fff;display:grid}.buy figure{background:url(/img/box.webp) 42% 50%/cover;min-height:14rem}
 .buy .t{padding:2.4rem 1.25rem 2.8rem}.buy h2{font-size:2.9rem}.buy .p{margin:1rem 0 1.5rem;font-size:1.25rem;font-weight:500}.buy .btn{background:#fff;color:var(--ink);border-color:#fff;width:100%}.buy .btn:hover{background:#d3d7dc}.buy .fine{color:#ccd0d7;margin-top:.9rem}

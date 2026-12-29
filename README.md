@@ -22,6 +22,10 @@ npm run images   # redraw share images after adding a page (needs Playwright)
 
 A new post is one Markdown file. Copy an existing one and keep all the fields at the top. The build adds it to the blog, sitemap, RSS feed, `llms.txt` and structured data.
 
+## On Vercel for now
+
+Vercel publishes `main`. It has no Worker, so its build leaves out the email form and buy link taps aren't counted. To see that version locally, run `VERCEL=1 npm run check`. A Cloudflare build has the form.
+
 ## First deploy to Cloudflare
 
 Nothing here touches the live domain until step 5.
@@ -55,7 +59,8 @@ Counts are taps on a buy link. They hold nothing about who tapped.
 
 ## Things that depend on other places
 
-- `connect.omideveloper.com` runs the Tesla sign-in and the hosted Showing Notes webhook. `/showing-notes/*` is passed through to it.
-- `/tesla-connect` is the page Tesla's sign-in returns to. Keep that address.
+- `/showing-notes/*` is passed through to the old server at `connect.omideveloper.com`, which was down when last checked in December 2026.
+- Tesla Connect runs on its own server, from the `omi-connect-tesla` repository. Tesla's sign-in returns there, not here, so `/tesla-connect` just redirects to the app's page.
+- When Tesla Connect is public in the Omi app store, paste its link into `store` in `content/apps.mjs`. The pages then show an install button.
 - `/sales-signal` is an unlisted page with its own code in `public/sales-signal`.
 - Share images and icons in `public/` are generated and committed. The font is Instrument Sans (SIL Open Font License). Pendant and box images are by Based Hardware (MIT License).

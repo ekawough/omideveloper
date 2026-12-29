@@ -13,7 +13,7 @@ const posts = await loadPosts();
 const data = { apps, posts };
 await rm(out, { recursive: true, force: true });
 await cp('public', out, { recursive: true });
-for (const f of ['site.css', 'site.js', 'tesla.js']) await cp(`src/${f}`, `${out}/${f}`);
+for (const f of ['site.css', 'site.js']) await cp(`src/${f}`, `${out}/${f}`);
 await put('favicon.svg', mark(64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 
 const pages = [
@@ -23,7 +23,6 @@ const pages = [
   ['/privacy', t.privacy(), omi.checked],
 ];
 for (const [path, html] of pages) await put(path === '/' ? 'index.html' : `${path}.html`, html);
-await put('tesla-connect.html', t.teslaCallback());
 await put('404.html', t.notFound());
 
 // Plain Markdown copies, for AI assistants and anyone who prefers them
@@ -41,6 +40,10 @@ Omi price on ${omi.checkedText}: ${omi.low} to ${omi.sale} on sale, ${omi.list} 
 
 ${list(apps.filter((a) => a.status === 'prompt').map((a) => `- [${a.name}](${site.origin}/apps/${a.slug}): ${a.meta}`))}
 
+## Tesla Connect
+
+- [Tesla Connect](${site.origin}/apps/tesla-connect): ${apps.find((a) => a.slug === 'tesla-connect').meta}
+
 ## Guides and reviews
 
 ${list(posts.map((p) => `- [${p.title}](${site.origin}/blog/${p.slug}.md): ${p.answer}`))}
@@ -52,7 +55,7 @@ await put('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0
 
 const redirects = [
   ['/showing-notes', '/apps/showing-notes'], ['/plaud', '/blog/omi-with-plaud'], ['/plaud-guide', '/blog/omi-with-plaud'],
-  ['/subscriptions-guide', '/blog/omi-cost'], ['/guide', '/blog/make-an-omi-app'],
+  ['/tesla-connect', '/apps/tesla-connect'], ['/subscriptions-guide', '/blog/omi-cost'], ['/guide', '/blog/make-an-omi-app'],
   ['/omi-ai-review-2026', '/blog/omi-ai-necklace-review-2026'], ['/omi-for-sales-reps', '/apps/sales-signal'], ['/omi-discount-code-2026', '/blog/omi-cost'],
   ['/blog/omi-vs-bee', '/blog/omi-ai-necklace-review-2026'], ['/blog/ai-pendant-under-100', '/blog/omi-cost'],
 ];
@@ -77,4 +80,4 @@ await writeFile('vercel.json', JSON.stringify({
   redirects: redirects.map(([source, destination]) => ({ source, destination, permanent: true })),
   rewrites: [{ source: '/showing-notes/:path+', destination: 'https://connect.omideveloper.com/showing-notes/:path+' }],
 }, null, 2) + '\n');
-console.log(`Built ${pages.length + 2} pages`);
+console.log(`Built ${pages.length + 1} pages`);

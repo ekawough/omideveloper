@@ -9,7 +9,7 @@ pages = []
 for root, _, files in os.walk('dist'):
     for f in sorted(files):
         path = os.path.join(root, f)[4:]
-        if not f.endswith('.html') or path.startswith('/sales-signal') or f in ('404.html', 'tesla-connect.html'): continue
+        if not f.endswith('.html') or path.startswith('/sales-signal') or f == '404.html': continue
         s = open('dist' + path).read()
         body = re.search(r'<body data-page="([^"]+)"[^>]*>(.*)</body>', s, re.S)
         route = '/' if path == '/index.html' else path[:-5]

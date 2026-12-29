@@ -1,4 +1,4 @@
-import { site, omi, omiLink } from '../site.config.mjs';
+import { site, omi, omiLink, signups } from '../site.config.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -15,7 +15,7 @@ const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@ty
 export const buy = (page, spot, label = 'Buy Omi', cls = 'btn') =>
   `<a class="${cls}" href="${esc(omiLink(page, spot))}" rel="sponsored noopener" data-spot="${spot}">${label}</a>`;
 
-function layout({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page, script = '' }) {
+function layout({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page }) {
   const img = `${site.origin}/og/${image}.png`;
   const on = (p) => (path === p || path.startsWith(`${p}/`) ? ' aria-current="page"' : '');
   return `<!DOCTYPE html>
@@ -59,11 +59,10 @@ ${body}
 <p>Made by ${site.author}. This isn’t an official Omi site.</p>
 <p class="paid">I earn a commission if you buy through my link.</p>
 <p>Photos and product images: Based Hardware, MIT License.</p></div>
-<nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a></nav>
+<nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a><a href="/apps/tesla-connect">Tesla Connect</a></nav>
 <nav aria-label="Guides"><h2>Guides</h2><a href="/blog/omi-with-claude">Omi with Claude</a><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/blog/omi-with-plaud">Omi with a Plaud</a></nav>
 <nav aria-label="More"><h2>More</h2><a href="/reviews">Reviews</a><a href="/blog/omi-cost">What Omi costs</a><a href="${site.instagram}" rel="noopener">Instagram</a><a href="${site.github}" rel="noopener">GitHub</a><a href="/privacy">Privacy</a><a href="/feed.xml">RSS feed</a></nav>
 </div></footer>
-${script}
 </body>
 </html>
 `;
@@ -80,7 +79,7 @@ const buyBand = (page) => `<section class="buy" id="buy"><figure role="img" aria
 <p class="paid">I earn a commission if you buy through my link.</p>
 <p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div></section>`;
 
-const signupForm = `<form class="signup" action="/api/subscribe" method="post" novalidate>
+const signupForm = !signups ? `<p class="follow">We post new apps on Instagram. Follow <a href="${site.instagram}" rel="noopener">@omi.developer</a>.</p>` : `<form class="signup" action="/api/subscribe" method="post" novalidate>
 <label for="email">Email address</label>
 <div class="field"><input id="email" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">Sign up</button></div>
 <div class="trap" aria-hidden="true"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off"></label></div>
@@ -91,22 +90,23 @@ const shelf = (title, list) => `<section class="shelf block" id="guides"><div cl
 <div><h2>Hear about new apps</h2>${signupForm}</div></div></section>`;
 
 const appRow = (a) => `<li><h3><a href="/apps/${a.slug}">${esc(a.name)}</a></h3><p><b>${esc(a.who)}</b>${esc(a.line)}</p>
-<div class="acts">${a.status === 'prompt' ? `${copyBtn(a.slug)}${promptSource(a)}<a href="/apps/${a.slug}">See how it works</a>` : `<a href="/apps/${a.slug}">See the status</a>`}</div></li>`;
+<div class="acts">${a.status === 'prompt' ? `${copyBtn(a.slug)}${promptSource(a)}<a href="/apps/${a.slug}">See how it works</a>` : `<a class="btn ghost" href="/apps/${a.slug}">See how it works</a>`}</div></li>`;
 
 const postRow = (p) => `<li><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></li>`;
-const sheet = (a, tag, button = '') => `<div class="heard"><${tag}>What was said</${tag}><p class="dim">Example conversation</p>${quotes(a.said)}</div><div class="wrote"><${tag}>${esc(a.name)}</${tag}><p class="dim">What the app writes</p>${rows(a.got)}${button}</div>`;
+const sheet = (a, tag, button = '') => `<div class="heard"><${tag}>${a.prompt ? 'What was said' : 'You say'}</${tag}><p class="dim">Example ${a.prompt ? 'conversation' : 'commands'}</p>${quotes(a.said)}</div><div class="wrote"><${tag}>${esc(a.name)}</${tag}><p class="dim">${a.prompt ? 'What the app writes' : 'What comes back'}</p>${rows(a.got)}${button}</div>`;
 const pendant = '<img src="/img/pendant.webp" alt="" width="1383" height="1383">';
 
 const homeFaq = [
   { q: 'What is Omi?', a: 'Omi is a small wearable that listens to your conversations and turns them into transcripts, summaries and to-dos in an app on your phone. It can also run apps on what was said.' },
   { q: 'Do I need the pendant to use these apps?', a: 'No. The Omi app is free and can record with your phone. You can copy a prompt into it today and buy a pendant later, or never.' },
-  { q: 'Are the apps free?', a: 'Yes. Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here.' },
+  { q: 'Are the apps free?', a: 'The four work apps are. Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here. Tesla Connect is still in testing.' },
   { q: 'Is this the official Omi site?', a: 'No. Omi Developer is made by Ethan Kawough. The official site is omi.me.' },
   { q: 'Is it legal to record people with Omi?', a: 'It depends on where you are. Some states require everyone in a private conversation to agree. Tell people you are recording, and check the rules where you work.' },
 ];
 
 export function home({ apps, posts }) {
   const live = apps.filter((a) => a.status === 'prompt');
+  const tesla = apps.find((a) => a.slug === 'tesla-connect');
   const labels = { 'showing-notes': 'Real estate', 'sales-signal': 'Sales', 'field-report': 'Repair and service', 'deposition-digest': 'Legal' };
   const by = (slug) => posts.find((p) => p.slug === slug);
   const body = `<div class="hero"><img src="/img/pendant.webp" alt="Omi pendant in brushed metal on a black cord, with a blue light in the center" width="1383" height="1383" fetchpriority="high"><div class="wrap">
@@ -119,6 +119,10 @@ export function home({ apps, posts }) {
 <div class="job"><div class="tabs" role="tablist" aria-label="Jobs">${live.map((a, i) => `<button role="tab" type="button" id="t-${a.slug}" aria-controls="d-${a.slug}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${labels[a.slug]}</button>`).join('')}</div>
 <div>${live.map((a, i) => `<div class="sheet" role="tabpanel" id="d-${a.slug}" aria-labelledby="t-${a.slug}"${i ? ' hidden' : ''}>${sheet(a, 'h3', `${copyBtn(a.slug, 'btn')}${promptSource(a)}`)}</div>`).join('\n')}
 <p class="after"><a href="/apps">See all the apps</a></p></div></div></section>
+
+<section class="wrap block" id="tesla"><div class="head"><h2>Talk to your Tesla</h2><p>${esc(tesla.intro)}${tesla.store ? '' : ` ${esc(tesla.testing)}`}</p></div>
+<div class="sheet car">${sheet(tesla, 'h3')}</div>
+<p class="after"><a href="/apps/tesla-connect">See everything you can say</a></p></section>
 
 <section class="wrap block why"><h2>Put it on and just talk</h2><ul>
 <li><h3>It’s already on</h3><p>No button to press and nothing to remember. You wear it, you talk, and the notes are waiting.</p></li>
@@ -143,11 +147,11 @@ ${shelf('Guides', ['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'om
 
 export function appsIndex({ apps }) {
   const live = apps.filter((a) => a.status === 'prompt');
-  const off = apps.filter((a) => a.status !== 'prompt');
-  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Free apps for Omi</h1><p class="lead">Every app here is a prompt you can read before you use it. Copy one, paste it into the Omi app, and keep it private to you.</p></div></section>
+  const car = apps.filter((a) => a.status !== 'prompt');
+  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Free apps for Omi</h1><p class="lead">The work apps are prompts you can read before you use them. Copy one, paste it into the Omi app, and keep it private to you. Tesla Connect is for your car.</p></div></section>
 <section class="wrap block"><ul class="applist">${live.map(appRow).join('\n')}</ul></section>
 <section class="shelf block"><div class="wrap split"><h2>How to add one</h2>${installSteps}</div></section>
-<section class="wrap block"><div class="head"><h2>Not working right now</h2></div><ul class="applist">${off.map(appRow).join('')}</ul></section>
+<section class="wrap block"><div class="head"><h2>${car[0].store ? 'For your car' : 'In testing'}</h2></div><ul class="applist">${car.map(appRow).join('')}</ul></section>
 ${buyBand('apps')}`;
   return layout({ path: '/apps', page: 'apps', image: 'apps', title: 'Free Omi Apps for Work: Prompts You Can Copy', description: 'Free Omi apps for real estate agents, sales reps, service techs and attorneys. Copy the prompt into the Omi app. No code, no account.', body,
     graph: [org, person, crumbs([['Home', '/'], ['Apps', '/apps']]), { '@type': 'ItemList', name: 'Free apps for Omi', itemListElement: live.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: url(`/apps/${a.slug}`) })) }] });
@@ -170,8 +174,16 @@ ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>Other apps</h2><ul class="applist">${others.map(appRow).join('')}</ul></section>`;
     return layout({ path, page: `app-${a.slug}`, image: `app-${a.slug}`, title: `${a.name}: Free Omi App for ${a.short}`, description: a.meta, body, graph });
   }
-  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><p class="who">For ${esc(a.who.replace(/^[A-Z](?=[a-z])/, (c) => (a.who.startsWith('Tesla') ? c : c.toLowerCase())))}</p><h1>${esc(a.name)}</h1><p class="lead">${esc(a.intro)}</p><div class="acts"><a class="btn" href="${a.repo}" rel="noopener">See the code</a></div></div></section>
-<section class="wrap block"><h2>What it’s built to do</h2><ul class="tips">${a.commands.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>
+  graph.push(faqLd(a.faq));
+  const get = a.store
+    ? `<div class="acts"><a class="btn" href="${esc(a.store)}" rel="noopener">Get it in the Omi app</a><a href="#say">See what you can say</a></div>`
+    : `<p class="lead state"><b>In testing.</b> ${esc(a.testing)}</p><div class="acts"><a class="btn" href="#say">See what you can say</a></div>`;
+  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><p class="who">For ${esc(a.who)}</p><h1>${esc(a.name)}</h1><p class="lead">${esc(a.intro)}</p>${get}</div></section>
+<section class="wrap block"><h2>What it sounds like</h2><div class="sheet car">${sheet(a, 'h3')}</div></section>
+<section class="shelf block" id="say"><div class="wrap split"><div><h2>What you can say</h2><p>Start with “Tesla” or “Hey Tesla.” You can ask for two things at once.</p></div>${rows(a.commands)}</div></section>
+<section class="wrap block split"><div><h2>How setup ${a.store ? 'works' : 'will work'}</h2><p>You do this once.</p></div><ol class="steps">${a.setup.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></section>
+<section class="wrap block"><h2>Questions</h2>${faqHtml(a.faq)}</section>
+${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>Other apps</h2><ul class="applist">${others.map(appRow).join('')}</ul></section>`;
   return layout({ path, page: `app-${a.slug}`, image: `app-${a.slug}`, title: `${a.name}: Voice Control for Tesla With Omi`, description: a.meta, body, graph });
 }
@@ -221,20 +233,15 @@ ${shelf('Read next', related)}`;
 export function privacy() {
   const body = `<section class="pagehead"><div class="wrap"><h1>Privacy</h1><p class="lead">What this site keeps, in plain words.</p></div></section>
 <div class="wrap block"><div class="prose">
-<h2>Email sign-up</h2><p>If you sign up, we store your email address and the date. We use it to tell you about new apps and guides. We don’t sell it or share it with advertisers.</p>
-<h2>Buy links</h2><p>When someone taps a Buy Omi link, we add one to a count for that page and day. We don’t store who tapped it. Omi’s site then uses its own cookies to credit us for a sale, under Omi’s privacy policy.</p>
+${signups ? `<h2>Email sign-up</h2><p>If you sign up, we store your email address and the date. We use it to tell you about new apps and guides. We don’t sell it or share it with advertisers.</p>` : ''}
+<h2>Buy links</h2><p>${signups ? 'When someone taps a Buy Omi link, we add one to a count for that page and day. We don’t store who tapped it. ' : ''}Omi’s site${signups ? ' then' : ''} uses its own cookies to credit us for a sale, under Omi’s privacy policy.</p>
 <h2>Cookies and tracking</h2><p>This site sets no cookies and runs no ad trackers.</p>
 <h2>Hosting</h2><p>Our host processes your IP address to deliver pages and block abuse.</p>
 <h2>The prompts</h2><p>You run our prompts inside your own Omi account. We never receive your recordings, transcripts or notes from them.</p>
-<h2>Tesla Connect</h2><p>If you linked a car, message us to have the link removed. You can also remove the app’s access in your Tesla account.</p>
+<h2>Tesla Connect</h2><p>If you link a car, the app stores your Tesla sign-in, encrypted, and a list of which commands ran. It doesn’t save what you say. To unlink, remove the app’s access in your Tesla account. Message us to delete what we stored.</p>
 <h2>Ask us</h2><p>To see or delete what we have about you, message <a href="${site.instagram}" rel="noopener">@omi.developer on Instagram</a>.</p>
-<p class="fine">Updated December 24, 2026.</p></div></div>`;
-  return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: 'What Omi Developer stores: your email if you sign up, and a daily count of buy link taps. No cookies and no ad trackers.', body, graph: [org, person] });
-}
-
-export function teslaCallback() {
-  const body = `<section class="pagehead"><div class="wrap" data-tesla><h1>Tesla Connect</h1><p class="lead">See <a href="/apps/tesla-connect">the Tesla Connect page</a> for what it does and whether it’s running.</p></div></section>`;
-  return layout({ path: '/tesla-connect', page: 'tesla-connect', noindex: true, title: 'Tesla Connect | Omi Developer', description: 'Link your Tesla to Omi.', body, script: '<script src="/tesla.js" defer></script>' });
+<p class="fine">Updated December 28, 2026.</p></div></div>`;
+  return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: `What Omi Developer stores${signups ? ': your email if you sign up, and a daily count of buy link taps.' : ', and what Tesla Connect keeps if you link a car.'} No cookies and no ad trackers.`, body, graph: [org, person] });
 }
 
 export function notFound() {

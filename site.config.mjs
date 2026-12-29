@@ -8,6 +8,9 @@ export const site = {
   github: 'https://github.com/ekawough',
 };
 
+// The sign-up form saves through the Cloudflare Worker. Vercel has no Worker, so its build leaves the form out.
+export const signups = !process.env.VERCEL;
+
 // The one place the referral link is set. The coupon code is not a ref value, so it never goes here.
 export const affiliate = {
   base: 'https://www.omi.me/pages/product', // Omi's $109 page. Its tracker picks up the ref here too.
