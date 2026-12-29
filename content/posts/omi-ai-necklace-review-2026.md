@@ -1,7 +1,7 @@
 ---
 title: "Omi AI necklace review: who should buy it, and who shouldn't"
 seoTitle: "Omi AI Necklace Review 2026: Who Should Buy It"
-description: "An Omi app developer's review of the Omi pendant: what it does, what it costs, where it falls short, and who should skip it. Prices checked December 24, 2026."
+description: "An Omi app developer's review of the Omi pendant: what it does, what it costs, where it falls short, and who should skip it. Prices checked December 28, 2026."
 kind: Review
 date: 2026-04-25
 updated: 2026-12-28
@@ -36,7 +36,7 @@ Then you can ask it questions. "What did the roofer say about the deck?" is a no
 
 ## What it costs
 
-| | Price on December 24, 2026 |
+| | Price on December 28, 2026 |
 |---|---|
 | Omi pendant | $109 to $129 on sale, $179 list |
 | Free plan | $0 |
