@@ -9,6 +9,8 @@ answer: "Buy Omi if the conversations you lose are the ones you didn't plan, bec
 faq:
   - q: Is Omi better than Plaud?
     a: "For unplanned talk, yes, because Omi doesn't need a button press. For scheduled meetings, Plaud has the advantage: longer battery life, more languages and cheaper paid plans."
+  - q: Is Omi a good Plaud alternative?
+    a: "Yes, if forgetting to press record is your problem. Omi records on its own and works with ChatGPT and Claude on any plan. If you want longer battery life or a cheaper paid plan, stay with Plaud."
   - q: Is Omi cheaper than Plaud?
     a: "The device is. Omi was $109 and the Plaud NotePin S was $179 on December 29, 2026. Plaud's yearly plans cost less: Pro works out to $99.96 a year, and Omi Pro is $269.91."
   - q: Does Plaud record all day like Omi?
