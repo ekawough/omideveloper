@@ -156,8 +156,13 @@ dialog::backdrop{background:rgb(5 7 20/.6)}
 </div></dialog>
 
 <template id="crmForm"><form>
-  <label>Which one do you use?<select name="type"><option value="gohighlevel">GoHighLevel</option><option value="web">Another one, through Zapier or Make</option></select></label>
-  <ol data-for="gohighlevel">
+  <label>Which one do you use?<select name="type"><option value="hubspot">HubSpot</option><option value="gohighlevel">GoHighLevel</option><option value="web">Another one, through Zapier or Make</option></select></label>
+  <ol data-for="hubspot">
+    <li>On a computer, open HubSpot and go to Development, then Keys, then Service keys.</li>
+    <li>Click Create service key and name it Showing Notes. Click Add new scope and tick <b>crm.objects.contacts.read</b> and <b>crm.objects.contacts.write</b>.</li>
+    <li>Click Update, then Create. Copy the key and paste it here.</li>
+  </ol>
+  <ol data-for="gohighlevel" hidden>
     <li>In GoHighLevel, open the account you work in, then Settings, then Private Integrations.</li>
     <li>Create one called Showing Notes. Turn on View Contacts and Edit Contacts.</li>
     <li>Copy the key it shows you and paste it here.</li>

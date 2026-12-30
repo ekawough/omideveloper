@@ -163,7 +163,7 @@ ${buyBand('apps')}`;
 const installSteps = `<ol class="steps"><li>Copy the prompt.</li><li>In the Omi app, open Explore, then Create an App. Set it to private.</li><li>Paste the prompt in as a memory prompt, then install the app.</li><li>Have a conversation. The notes show up when it ends.</li></ol>`;
 
 // Shown once an app is in the Omi store
-const crmBlock = (a) => `<section class="shelf block" id="crm"><div class="wrap split"><div><h2>Works with your CRM</h2><p>Connect once. ${esc(a.crm)} It works with GoHighLevel, and with others through Zapier or Make. If it isn’t sure who someone is, it asks you.</p><p><a href="/privacy/${a.slug}">Read the privacy policy</a></p></div>
+const crmBlock = (a) => `<section class="shelf block" id="crm"><div class="wrap split"><div><h2>Works with your CRM</h2><p>Connect once. ${esc(a.crm)} It works with HubSpot and GoHighLevel, and with others through Zapier or Make. If it isn’t sure who someone is, it asks you.</p><p><a href="/privacy/${a.slug}">Read the privacy policy</a></p></div>
 <ol class="steps"><li>Install ${esc(a.name)} in the Omi app and open it.</li><li>Agree to the privacy policy and type in the code Omi sends you.</li><li>Paste your CRM key once.</li><li>Have a conversation. Omi tells you when the notes are ready.</li></ol></div></section>\n`;
 
 export function appPage(a, { apps }) {
