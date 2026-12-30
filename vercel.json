@@ -5,59 +5,84 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/apps",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/llms.txt",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/showing-notes",
-      "destination": "/apps/showing-notes",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/plaud",
-      "destination": "/blog/omi-with-plaud",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/plaud-guide",
-      "destination": "/blog/omi-with-plaud",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/tesla-connect",
-      "destination": "/apps/tesla-connect",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/subscriptions-guide",
-      "destination": "/blog/omi-cost",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/guide",
-      "destination": "/blog/make-an-omi-app",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/omi-ai-review-2026",
-      "destination": "/blog/omi-ai-necklace-review-2026",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/omi-for-sales-reps",
-      "destination": "/apps/sales-signal",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/omi-discount-code-2026",
-      "destination": "/blog/omi-cost",
-      "permanent": true
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/blog/omi-vs-bee",
-      "destination": "/blog/omi-ai-necklace-review-2026",
-      "permanent": true
+      "source": "/apps/:path*",
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/blog/ai-pendant-under-100",
-      "destination": "/blog/omi-cost",
-      "permanent": true
+      "source": "/blog/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "rewrites": [

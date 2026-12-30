@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { site, omi, omiLink, signups, verify } from '../site.config.mjs';
+import { site, omi, omiLink, signups, verify, comingSoon } from '../site.config.mjs';
 
 const teslaPolicy = readFileSync(new URL('../content/tesla-privacy.html', import.meta.url), 'utf8');
 const appPolicy = (slug) => readFileSync(new URL(`../content/app-privacy/${slug}.html`, import.meta.url), 'utf8');
@@ -16,9 +16,39 @@ const crumbs = (list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map
 const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 
 export const buy = (page, spot, label = 'Buy Omi', cls = 'btn') =>
-  `<a class="${cls}" href="${esc(omiLink(page, spot))}" rel="sponsored noopener" data-spot="${spot}">${label}</a>`;
+  `<a class="${cls}" href="${esc(omiLink(page, spot))}" rel="sponsored noopener" data-spot="${spot}">${label} <span class="ad">Ad</span></a>`;
 
-function layout({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page }) {
+function layout(o) { return comingSoon ? plain(o) : full(o); }
+
+// Bare frame used while the site is being redone
+const plain = ({ path, title, description, body, noindex, page }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(path)}">`}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/soon.css">
+</head>
+<body data-page="${page}">
+<main>
+${body}
+</main>
+<footer><p>${page === 'soon' ? '' : '<a href="/">Omi Developer</a>. '}Independent. Not made or run by Omi. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>
+`;
+
+export function soon() {
+  const body = `<h1>Coming soon</h1>
+<p>${site.author} builds apps for the Omi necklace. This site is being redone.</p>
+<p>Already using one of the apps? It still works. For help, email <a href="mailto:${site.email}">${site.email}</a>.</p>`;
+  return layout({ path: '/', page: 'soon', title: 'Omi Developer | Coming soon', description: `${site.author} builds independent apps for the Omi necklace. This site is being redone and will be back soon.`, body });
+}
+
+function full({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page }) {
   const img = `${site.origin}/og/${image}.png`;
   const on = (p) => (path === p || path.startsWith(`${p}/`) ? ' aria-current="page"' : '');
   return `<!DOCTYPE html>
@@ -60,7 +90,6 @@ ${body}
 <footer class="foot"><div class="wrap footgrid">
 <div><a class="logo" href="/">Omi Developer</a>
 <p>Made by ${site.author}. This isn’t an official Omi site.</p>
-<p class="paid">I earn a commission if you buy through my link.</p>
 <p>Photos and product images: Based Hardware, MIT License.</p></div>
 <nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a><a href="/apps/tesla-connect">Tesla Connect</a></nav>
 <nav aria-label="Guides"><h2>Guides</h2><a href="/blog/omi-with-claude">Omi with Claude</a><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/blog/omi-vs-plaud">Omi or Plaud</a><a href="/blog/ai-notes-for-real-estate-showings">Notes for real estate</a></nav>
@@ -79,7 +108,6 @@ const promptSource = (a) => `<textarea id="p-${a.slug}" hidden readonly>${esc(a.
 
 const buyBand = (page) => `<section class="buy" id="buy"><figure role="img" aria-label="Open Omi box with the pendant, cord, case and charger"></figure>
 <div class="t"><h2>Omi is ${omi.low}</h2><p class="p">Regular price ${omi.list}. The free plan costs nothing, and buying doesn’t start a subscription.</p>${buy(page, 'buy-band')}
-<p class="paid">I earn a commission if you buy through my link.</p>
 <p class="fine"><a href="/blog/omi-cost">See what the first year costs</a></p></div></section>`;
 
 const signupForm = !signups ? `<p class="follow">We post new apps on Instagram. Follow <a href="${site.instagram}" rel="noopener">@omi.developer</a>.</p>` : `<form class="signup" action="/api/subscribe" method="post" novalidate>
@@ -117,7 +145,7 @@ export function home({ apps, posts }) {
   const body = `<div class="hero"><img src="/img/pendant.webp" alt="Omi pendant in brushed metal on a black cord, with a blue light in the center" width="1383" height="1383" fetchpriority="high"><div class="wrap">
 <h1><span>Spoken</span> <span>Written</span></h1>
 <div class="pair"><p><small>You say</small>“${esc(live[0].said[1])}”</p><p><small>You get</small>Budget: up to $650,000 if the roof is newer</p></div>
-<div class="call"><p>Omi is a wearable that records your conversations. Our free apps turn them into the notes your job needs.</p><div><div class="acts"><a class="btn" href="#apps">Get the free apps</a>${buy('home', 'hero', 'Buy Omi', 'btn ghost')}</div><p class="paid">I earn a commission if you buy through my link.</p></div></div>
+<div class="call"><p>Omi is a wearable that records your conversations. Our free apps turn them into the notes your job needs.</p><div><div class="acts"><a class="btn" href="#apps">Get the free apps</a>${buy('home', 'hero', 'Buy Omi', 'btn ghost')}</div></div></div>
 </div></div>
 
 <section class="wrap block" id="apps"><div class="head"><h2>${inStore(apps) ? 'Pick your job, get the app' : 'Pick your job, copy the app'}</h2><p>${inStore(apps) ? 'Each app writes your notes after a conversation and can save them to your CRM.' : 'Each app is a prompt. Paste it into the Omi app and it runs after every conversation.'} It works with the pendant or just your phone.</p></div>
@@ -165,7 +193,7 @@ ${buyBand('apps')}`;
 const installSteps = `<ol class="steps"><li>Copy the prompt.</li><li>In the Omi app, open Explore, then Create an App. Set it to private.</li><li>Paste the prompt in as a memory prompt, then install the app.</li><li>Have a conversation. The notes show up when it ends.</li></ol>`;
 
 // Shown once an app is in the Omi store
-const crmBlock = (a) => `<section class="shelf block" id="crm"><div class="wrap split"><div><h2>Works with your CRM</h2><p>Connect once. ${esc(a.crm)} It works with GoHighLevel, and with others through Zapier or Make. If it isn’t sure who someone is, it asks you.</p><p><a href="/privacy/${a.slug}">Read the privacy policy</a></p></div>
+const crmBlock = (a) => `<section class="shelf block" id="crm"><div class="wrap split"><div><h2>Works with your CRM</h2><p>Connect once. ${esc(a.crm)} It works with HubSpot and GoHighLevel, and with others through Zapier or Make. If it isn’t sure who someone is, it asks you.</p><p><a href="/privacy/${a.slug}">Read the privacy policy</a></p></div>
 <ol class="steps"><li>Install ${esc(a.name)} in the Omi app and open it.</li><li>Agree to the privacy policy and type in the code Omi sends you.</li><li>Paste your CRM key once.</li><li>Have a conversation. Omi tells you when the notes are ready.</li></ol></div></section>\n`;
 
 export function appPage(a, { apps }) {
@@ -200,7 +228,7 @@ ${buyBand(`app-${a.slug}`)}
 
 export function reviews({ posts }) {
   const list = posts.filter((p) => p.kind !== 'Tutorial');
-  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Omi reviews</h1><p class="lead">What Omi does well, what it costs, and what it won’t do. We build for Omi and Omi pays us a commission, so weigh our opinion with that in mind.</p></div></section>
+  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Omi reviews</h1><p class="lead">What Omi does well, what it costs, and what it won’t do. We build apps for Omi and our buy links are ads, so weigh our opinion with that in mind.</p></div></section>
 <section class="wrap block"><h2>The short version</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Which one to get"><table><thead><tr><th>If you</th><th>Get</th><th>Why</th></tr></thead><tbody>
 <tr><td>Aren’t sure you’d use one</td><td>The free Omi app</td><td>It records with the phone you have</td></tr>
 <tr><td>Meet people in person and want notes your way</td><td><a href="/blog/omi-ai-necklace-review-2026">Omi</a></td><td>You write the instructions</td></tr>
@@ -229,7 +257,6 @@ export function post(p, { posts }) {
 <p class="by">By ${site.author}. Updated <time datetime="${p.updated}">${longDate(p.updated)}</time>.</p></div></header>
 <div class="wrap reading"><aside class="toc"><nav aria-label="On this page"><h2>On this page</h2><ul>${p.toc.map((h) => `<li><a href="#${h.id}">${h.html}</a></li>`).join('')}</ul></nav></aside>
 <div class="prose"><div class="answer"><h2>The short answer</h2><p>${esc(p.answer)}</p></div>
-<p class="paid">I earn a commission if you buy through my link.</p>
 ${p.html}
 <h2 id="questions">Questions</h2>${faqHtml(p.faq)}
 <h2 id="sources">Sources</h2><p>Checked ${longDate(p.updated)}.</p><ul class="sources">${p.sources.map(([l, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(l)}</a></li>`).join('')}</ul></div></div></article>
@@ -273,6 +300,6 @@ export function appPrivacy(a) {
 }
 
 export function notFound() {
-  const body = `<section class="pagehead"><div class="wrap"><h1>That page isn’t here</h1><p class="lead">It may have moved when we rebuilt the site.</p><div class="acts"><a class="btn" href="/apps">See the apps</a><a href="/blog">Read the guides</a></div></div></section>`;
+  const body = `<section class="pagehead"><div class="wrap"><h1>That page isn’t here</h1><p class="lead">It may have moved when we rebuilt the site.</p><div class="acts">${comingSoon ? '<a href="/">Go to the front page</a>' : '<a class="btn" href="/apps">See the apps</a><a href="/blog">Read the guides</a>'}</div></div></section>`;
   return layout({ path: '/404', page: '404', noindex: true, title: 'Page not found | Omi Developer', description: 'This page does not exist.', body });
 }

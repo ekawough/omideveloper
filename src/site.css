@@ -26,7 +26,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover
 .hero>img{position:absolute;height:23rem;width:auto;max-width:none;top:-7rem;left:50%;translate:-50% 0}
 .hero h1{display:flex;justify-content:space-between;font-size:clamp(2.3rem,12.6vw,3.05rem);letter-spacing:-.055em;line-height:1}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:.7rem;font-size:1rem;line-height:1.4}.pair small{display:block;font-size:1rem;color:#363c46}
-.call{margin-top:1.4rem}.call p{margin-bottom:1.2rem}.call .acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.call .btn{padding-inline:.5rem}.paid,.call .paid{margin:.6rem 0 0;font-size:.8125rem;line-height:1.4;color:var(--ink)}.buy .paid{color:#d3d7dc}.prose .paid{margin:.8rem 0 1.4rem}.foot p.paid{font-size:.8125rem;margin:0 0 .6rem;color:#b9bec7}
+.call{margin-top:1.4rem}.call p{margin-bottom:1.2rem}.call .acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.call .btn{padding-inline:.5rem}.ad{margin-left:.5rem;padding:.12rem .38rem;border:1px solid;border-radius:.3rem;font-size:.8125rem;line-height:1.1}.btn.small .ad{margin-left:.4rem;padding-inline:.28rem}
 
 .block{padding-block:var(--gap)}.block:not(.shelf)+.block:not(.shelf){padding-top:0}
 .head{display:grid;gap:.8rem}.head p{color:var(--dim);max-width:37rem;font-size:1.0625rem}.after{margin-top:1.8rem;font-weight:600}
@@ -91,3 +91,5 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover
 @media(min-width:62rem) and (max-width:75rem){.pair{gap:29rem;font-size:1.1rem}.job{grid-template-columns:12rem 1fr;gap:3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.top,.foot,.buy,.toc,.shelf{display:none}}
+@media (max-width:389px){.top .btn.small{padding-inline:.6rem;font-size:.875rem}.top .btn.small .ad{margin-left:.25rem;padding-inline:.2rem;font-size:.75rem}.top nav a:not(.btn){padding-inline:.25rem;font-size:.875rem}}
+@media (max-width:339px){.logo{font-size:.85rem}.bar{gap:.15rem}.top nav a:not(.btn){padding-inline:.18rem}}

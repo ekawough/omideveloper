@@ -67,6 +67,6 @@ Get Pro if you wear it all day, if you need to know who said what, or if you use
 
 ## About discounts
 
-Our links open the $109 page, and there's no code to type. If you buy through our link, Omi pays us a commission. That doesn't change your price.
+Our links open the $109 page, and there's no code to type. Our buy links are ads. They don't change your price.
 
 If you see a page promising a specific percent off with a code, check that the total actually changes at checkout.

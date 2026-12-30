@@ -28,7 +28,7 @@ sources:
   - ["Omi hardware guide", "https://docs.omi.me/doc/hardware/how-the-pendant-works"]
 ---
 
-I build apps for Omi and I earn a commission if you buy one through my link, so I have a side. This comparison uses each company's own published details. I haven't tested a Plaud next to an Omi.
+I build apps for Omi and the buy links here are ads, so I have a side. This comparison uses each company's own published details. I haven't tested a Plaud next to an Omi.
 
 ## The one difference that matters
 
