@@ -2,6 +2,10 @@
 
 Free prompt apps for the Omi wearable, plus reviews, comparisons and tutorials. Plain static pages with one small Cloudflare Worker for email sign-ups and buy link counts.
 
+## The site is closed for now
+
+`comingSoon` in `site.config.mjs` is `true`. The build is one "coming soon" page, plus `/connect/*`, `/privacy/*` and `/sales-signal`, which the apps need. Every other address sends people to the front page. Set it to `false` to bring the whole site back.
+
 ## Change something
 
 | To change | Edit |
