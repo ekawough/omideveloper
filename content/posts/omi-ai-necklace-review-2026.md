@@ -26,7 +26,7 @@ sources:
 
 I build apps for Omi, so I look at it differently than most reviewers. I care about what comes out of the device after a conversation ends. That's also where you'll get your money's worth, or won't.
 
-I also earn a commission if you buy through my links. So here are the reasons not to buy it, right along with the reasons to.
+The buy links here are ads, so here are the reasons not to buy it, right along with the reasons to.
 
 ## What it does
 

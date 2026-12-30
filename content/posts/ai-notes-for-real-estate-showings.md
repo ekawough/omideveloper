@@ -8,7 +8,7 @@ updated: 2026-12-29
 answer: "Record the showing with an Omi pendant or the free Omi app on your phone, and run a prompt that sorts what the buyer said into likes, concerns, budget and next steps. Our Showing Notes prompt is free to copy. Tell your buyer you're recording, and read the notes before you use them."
 faq:
   - q: What is the best AI note taker for real estate showings?
-    a: "For showings, pick one that records in person and starts on its own, because your hands are full and nobody presses record at the front door. Omi does both. We build Omi apps and earn a commission, so weigh that."
+    a: "For showings, pick one that records in person and starts on its own, because your hands are full and nobody presses record at the front door. Omi does both. We build Omi apps and our buy links are ads, so weigh that."
   - q: Do I need to buy anything to try this?
     a: "No. The Omi app is free and records with your phone. Copy the Showing Notes prompt, try it on one showing, and decide after that."
   - q: Can a real estate agent record a showing?

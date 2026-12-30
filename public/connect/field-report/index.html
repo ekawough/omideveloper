@@ -67,12 +67,12 @@ dialog::backdrop{background:rgb(5 7 20/.6)}
   <h1>Field Report</h1>
   <p>Set this up once. After each job, your notes are waiting here and in your CRM.</p>
   <form id="askForm">
-    <label class="tick"><input type="checkbox" id="agree" required><span>I agree to the <button type="button" class="link" data-privacy>privacy policy</button></span></label>
     <button class="main">Send me a code in Omi</button>
   </form>
   <form id="codeForm" hidden>
     <p>Omi just sent you a 6 digit code. Type it here.</p>
     <label>Code<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+    <label class="tick" id="agreeBox"><input type="checkbox" id="agree" required><span>I agree to the <button type="button" class="link" data-privacy>privacy policy</button></span></label>
     <button class="main">Sign in</button>
     <button type="button" class="link" id="again">Send a new code</button>
   </form>
@@ -156,8 +156,13 @@ dialog::backdrop{background:rgb(5 7 20/.6)}
 </div></dialog>
 
 <template id="crmForm"><form>
-  <label>Which one do you use?<select name="type"><option value="gohighlevel">GoHighLevel</option><option value="web">Another one, through Zapier or Make</option></select></label>
-  <ol data-for="gohighlevel">
+  <label>Which one do you use?<select name="type"><option value="hubspot">HubSpot</option><option value="gohighlevel">GoHighLevel</option><option value="web">Another one, through Zapier or Make</option></select></label>
+  <ol data-for="hubspot">
+    <li>On a computer, open HubSpot and go to Development, then Keys, then Service keys.</li>
+    <li>Click Create service key and name it Field Report. Click Add new scope and tick <b>crm.objects.contacts.read</b> and <b>crm.objects.contacts.write</b>.</li>
+    <li>Click Update, then Create. Copy the key and paste it here.</li>
+  </ol>
+  <ol data-for="gohighlevel" hidden>
     <li>In GoHighLevel, open the account you work in, then Settings, then Private Integrations.</li>
     <li>Create one called Field Report. Turn on View Contacts and Edit Contacts.</li>
     <li>Copy the key it shows you and paste it here.</li>
@@ -328,7 +333,7 @@ on('wipe', twice(async () => { await call('/api/me', 'DELETE'); signedOut(); }),
 document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
 document.querySelectorAll('[data-privacy]').forEach((b) => b.addEventListener('click', () => $('privacy').showModal()));
 
-const askCode = async () => { await call('/code', 'POST', { uid }); $('askForm').hidden = true; $('codeForm').hidden = false; $('code').value = ''; $('code').focus(); };
+const askCode = async () => { const { agreed } = await call('/code', 'POST', { uid }); $('agreeBox').hidden = agreed; $('agree').required = !agreed; $('askForm').hidden = true; $('codeForm').hidden = false; $('code').value = ''; $('code').focus(); };
 on('askForm', askCode, 'signErr', 'submit');
 on('again', askCode, 'signErr');
 on('codeForm', async () => {
