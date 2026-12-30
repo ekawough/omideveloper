@@ -45,6 +45,7 @@ for (const f of files) {
     const u = new URL(link.replaceAll('&amp;', '&'));
     if (u.searchParams.get('ref') !== affiliate.ref || !link.startsWith(affiliate.base)) bad(`wrong buy link ${link}`);
     if (!tag.includes('rel="sponsored')) bad('buy link is not marked sponsored');
+    if (!html.slice(html.indexOf(tag), html.indexOf('</a>', html.indexOf(tag))).includes('>Ad<')) bad('buy link has no Ad label');
   }
   if (/ETHANJOHNKAWOUG|live on (the )?(omi )?marketplace|\d+% off|—/i.test(html)) bad('has text we agreed not to publish');
 }

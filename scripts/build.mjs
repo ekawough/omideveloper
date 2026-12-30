@@ -33,7 +33,7 @@ for (const p of posts) {
 const list = (items) => items.join('\n');
 await put('llms.txt', `# ${site.name}
 
-> ${site.description} Made by ${site.author}. Not an official Omi site. Omi pays the site a commission on sales.
+> ${site.description} Made by ${site.author}. Not an official Omi site. Its buy links are ads.
 
 Omi price on ${omi.checkedText}: ${omi.low} to ${omi.sale} on sale, ${omi.list} list, with a free plan. Omi Pro: ${omi.proMonth} a month or ${omi.proYear} a year.
 
