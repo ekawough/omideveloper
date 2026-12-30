@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { affiliate, site } from '../site.config.mjs';
 
-const files = (await readdir('dist', { recursive: true })).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html') && !f.startsWith('sales-signal'));
+const files = (await readdir('dist', { recursive: true })).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html') && !/^(sales-signal|connect)/.test(f));
 const problems = [];
 const titles = new Map(); const descriptions = new Map();
 const ids = {};

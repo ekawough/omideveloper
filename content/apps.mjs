@@ -1,10 +1,13 @@
 // status: 'prompt' = visitors copy the prompt and run it in their own Omi app today.
+//         Once one has a `store` link, its pages lead with an install button and explain the CRM connection.
 //         'testing' = runs on our own server and isn't public yet. Set `store` when it is.
 export const apps = [
   {
     slug: 'showing-notes', short: 'Real Estate Agents',
     meta: 'A free Omi app for real estate agents. Turns a house showing into the buyer’s likes, concerns, budget and next steps. Copy the prompt.',
     name: 'Showing Notes', status: 'prompt', tone: 'mint', who: 'Real estate agents',
+    store: '', // Paste the Omi app store link here once the app is public.
+    crm: 'The notes go to your CRM on their own.',
     line: 'Walk the house and talk. Get the buyer\u2019s reactions, deal breakers and next steps in order.',
     intro: 'Showing Notes is a prompt for the Omi app that turns a house showing into organized buyer notes. You talk with your buyer like you normally would. When the conversation ends, Omi pulls out what they liked, what worried them, what they said about price, and what you owe them next.',
     said: ['The kitchen is great, but that freeway noise would drive me crazy.', 'We could go to six fifty if the roof is newer.', 'Can you find out when the roof was done? And let\u2019s come back Saturday.'],
@@ -32,8 +35,10 @@ Keep each point to one line.`,
     slug: 'sales-signal', short: 'Sales Reps',
     meta: 'A free Omi app for sales reps. Pulls the decision maker, objections, promises and follow-up points out of a sales meeting. Copy the prompt.',
     name: 'Sales Signal', status: 'prompt', tone: 'gold', who: 'Sales reps',
+    store: '', // Paste the Omi app store link here once the app is public.
+    crm: 'The notes go to your CRM on their own.',
     line: 'Finish the meeting and see the objections, the real decision maker and the follow-up you promised.',
-    intro: 'Sales Signal is a prompt for the Omi app that debriefs a sales conversation. It lists who decides, what they need, what they pushed back on and what you promised, then drafts the points for your follow-up. It writes the notes. It does not log in to your CRM, so you paste them where they belong.',
+    intro: 'Sales Signal is a prompt for the Omi app that debriefs a sales conversation. It lists who decides, what they need, what they pushed back on and what you promised, then drafts the points for your follow-up.',
     said: ['It looks good, but my partner signs off on anything over five grand.', 'We tried something like this last year and nobody used it.', 'Send me the numbers and let\u2019s talk Thursday.'],
     got: [['Decides', 'Their partner, above $5,000'], ['Objection', 'Last tool went unused'], ['Promised', 'Send the numbers'], ['Next', 'Call on Thursday']],
     prompt: `You debrief a sales conversation for the person who ran it.
@@ -60,6 +65,8 @@ Leave out any section that did not come up.`,
     slug: 'field-report', short: 'Service Techs',
     meta: 'A free Omi app for HVAC, plumbing and repair techs. Talk through the job and get a written service report. Copy the prompt.',
     name: 'Field Report', status: 'prompt', tone: 'night', who: 'HVAC, plumbing, electrical and repair techs',
+    store: '', // Paste the Omi app store link here once the app is public.
+    crm: 'The report goes to your CRM on its own.',
     line: 'Talk through the job. Get the diagnosis, parts, labor and recommendations as a service report.',
     intro: 'Field Report is a prompt for the Omi app that turns a service call into a written report. Say what you see and what you did while you work. After the job you have the problem, the fix, the parts, the time and what you recommend next.',
     said: ['Capacitor\u2019s swollen, that\u2019s why the fan won\u2019t start.', 'Swapped in a new 45 over 5, and it\u2019s running.', 'Coil\u2019s dirty. I\u2019d clean that before summer.'],
@@ -87,6 +94,8 @@ Keep it plain enough for the customer to read.`,
     slug: 'deposition-digest', short: 'Attorneys',
     meta: 'A free Omi app for attorneys and paralegals. Turns a deposition debrief into admissions, contradictions, exhibits and follow-up.',
     name: 'Deposition Digest', status: 'prompt', tone: 'pale', who: 'Attorneys and paralegals',
+    store: '', // Paste the Omi app store link here once the app is public.
+    crm: 'Nothing goes to your CRM until you tap Save.',
     line: 'Turn your debrief into admissions, contradictions, exhibits and follow-up work.',
     intro: 'Deposition Digest is a prompt for the Omi app that organizes a deposition debrief. It pulls out admissions, contradictions, exhibits and follow-up tasks. It is a working aid. It is not a certified transcript, and it does not replace the court reporter.',
     said: ['He admitted he saw the email on March 3.', 'That doesn\u2019t match the interrogatory answer.', 'We need the server logs. Exhibit 14 is the thread.'],

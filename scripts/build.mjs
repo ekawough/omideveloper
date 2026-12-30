@@ -20,7 +20,8 @@ const pages = [
   ['/', t.home(data), omi.checked], ['/apps', t.appsIndex(data), omi.checked], ['/reviews', t.reviews(data), omi.checked], ['/blog', t.blog(data), omi.checked],
   ...apps.map((a) => [`/apps/${a.slug}`, t.appPage(a, data), omi.checked]),
   ...posts.map((p) => [`/blog/${p.slug}`, t.post(p, data), p.updated]),
-  ['/privacy', t.privacy(), '2026-12-28'], ['/privacy/tesla-connect', t.teslaPrivacy(), '2026-12-28'],
+  ['/privacy', t.privacy(), '2026-12-30'], ['/privacy/tesla-connect', t.teslaPrivacy(), '2026-12-28'],
+  ...apps.filter((a) => a.status === 'prompt').map((a) => [`/privacy/${a.slug}`, t.appPrivacy(a), '2026-12-30']),
 ];
 for (const [path, html] of pages) await put(path === '/' ? 'index.html' : `${path}.html`, html);
 await put('404.html', t.notFound());
@@ -71,6 +72,9 @@ await put('_headers', `/*
   X-Robots-Tag: noindex
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/connect/*
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex
 https://:project.:account.workers.dev/*
   X-Robots-Tag: noindex
 `);

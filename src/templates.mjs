@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { site, omi, omiLink, signups } from '../site.config.mjs';
 
 const teslaPolicy = readFileSync(new URL('../content/tesla-privacy.html', import.meta.url), 'utf8');
+const appPolicy = (slug) => readFileSync(new URL(`../content/app-privacy/${slug}.html`, import.meta.url), 'utf8');
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const longDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const url = (path) => site.origin + (path === '/' ? '/' : path);
@@ -91,17 +92,19 @@ const signupForm = !signups ? `<p class="follow">We post new apps on Instagram. 
 const shelf = (title, list) => `<section class="shelf block" id="guides"><div class="wrap"><div><h2>${title}</h2><ul class="posts">${list.map(postRow).join('')}</ul><p class="after"><a href="/blog">See all the guides</a></p></div>
 <div><h2>Hear about new apps</h2>${signupForm}</div></div></section>`;
 
+const storeBtn = (a) => `<a class="btn" href="${esc(a.store)}" rel="noopener">Get it in the Omi app</a>`;
+const inStore = (apps) => apps.some((a) => a.status === 'prompt' && a.store);
 const appRow = (a) => `<li><h3><a href="/apps/${a.slug}">${esc(a.name)}</a></h3><p><b>${esc(a.who)}</b>${esc(a.line)}</p>
-<div class="acts">${a.status === 'prompt' ? `${copyBtn(a.slug)}${promptSource(a)}<a href="/apps/${a.slug}">See how it works</a>` : `<a class="btn ghost" href="/apps/${a.slug}">See how it works</a>`}</div></li>`;
+<div class="acts">${a.status === 'prompt' && !a.store ? `${copyBtn(a.slug)}${promptSource(a)}<a href="/apps/${a.slug}">See how it works</a>` : `${a.store ? storeBtn(a) : ''}<a class="btn ghost" href="/apps/${a.slug}">See how it works</a>`}</div></li>`;
 
 const postRow = (p) => `<li><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></li>`;
 const sheet = (a, tag, button = '') => `<div class="heard"><${tag}>${a.prompt ? 'What was said' : 'You say'}</${tag}><p class="dim">Example ${a.prompt ? 'conversation' : 'commands'}</p>${quotes(a.said)}</div><div class="wrote"><${tag}>${esc(a.name)}</${tag}><p class="dim">${a.prompt ? 'What the app writes' : 'What comes back'}</p>${rows(a.got)}${button}</div>`;
 const pendant = '<img src="/img/pendant.webp" alt="" width="1383" height="1383">';
 
-const homeFaq = [
+const homeFaq = (apps) => [
   { q: 'What is Omi?', a: 'Omi is a small wearable that listens to your conversations and turns them into transcripts, summaries and to-dos in an app on your phone. It can also run apps on what was said.' },
   { q: 'Do I need the pendant to use these apps?', a: 'No. The Omi app is free and can record with your phone. You can copy a prompt into it today and buy a pendant later, or never.' },
-  { q: 'Are the apps free?', a: 'The four work apps are. Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here. Tesla Connect is still in testing.' },
+  { q: 'Are the apps free?', a: `The four work apps are. ${inStore(apps) ? 'Install them from the Omi app store, or copy the prompt and run it yourself. There is nothing to pay us.' : 'Each one is a prompt you copy into the Omi app. There is nothing to pay us and no account to make here.'}${apps.some((a) => a.slug === 'tesla-connect' && !a.store) ? ' Tesla Connect is still in testing.' : ''}` },
   { q: 'Is this the official Omi site?', a: 'No. Omi Developer is made by Ethan Kawough. The official site is omi.me.' },
   { q: 'Is it legal to record people with Omi?', a: 'It depends on where you are. Some states require everyone in a private conversation to agree. Tell people you are recording, and check the rules where you work.' },
 ];
@@ -117,9 +120,9 @@ export function home({ apps, posts }) {
 <div class="call"><p>Omi is a wearable that records your conversations. Our free apps turn them into the notes your job needs.</p><div><div class="acts"><a class="btn" href="#apps">Get the free apps</a>${buy('home', 'hero', 'Buy Omi', 'btn ghost')}</div><p class="paid">I earn a commission if you buy through my link.</p></div></div>
 </div></div>
 
-<section class="wrap block" id="apps"><div class="head"><h2>Pick your job, copy the app</h2><p>Each app is a prompt. Paste it into the Omi app and it runs after every conversation. It works with the pendant or just your phone.</p></div>
+<section class="wrap block" id="apps"><div class="head"><h2>${inStore(apps) ? 'Pick your job, get the app' : 'Pick your job, copy the app'}</h2><p>${inStore(apps) ? 'Each app writes your notes after a conversation and can save them to your CRM.' : 'Each app is a prompt. Paste it into the Omi app and it runs after every conversation.'} It works with the pendant or just your phone.</p></div>
 <div class="job"><div class="tabs" role="tablist" aria-label="Jobs">${live.map((a, i) => `<button role="tab" type="button" id="t-${a.slug}" aria-controls="d-${a.slug}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${labels[a.slug]}</button>`).join('')}</div>
-<div>${live.map((a, i) => `<div class="sheet" role="tabpanel" id="d-${a.slug}" aria-labelledby="t-${a.slug}"${i ? ' hidden' : ''}>${sheet(a, 'h3', `${copyBtn(a.slug, 'btn')}${promptSource(a)}`)}</div>`).join('\n')}
+<div>${live.map((a, i) => `<div class="sheet" role="tabpanel" id="d-${a.slug}" aria-labelledby="t-${a.slug}"${i ? ' hidden' : ''}>${sheet(a, 'h3', a.store ? storeBtn(a) : `${copyBtn(a.slug, 'btn')}${promptSource(a)}`)}</div>`).join('\n')}
 <p class="after"><a href="/apps">See all the apps</a></p></div></div></section>
 
 <section class="wrap block" id="tesla"><div class="head"><h2>Talk to your Tesla</h2><p>${esc(tesla.intro)}${tesla.store ? '' : ` ${esc(tesla.testing)}`}</p></div>
@@ -142,17 +145,17 @@ ${buyBand('home')}
 
 ${shelf('Guides', ['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'omi-with-plaud', 'omi-cost'].map(by))}
 
-<section class="wrap block"><h2>Questions</h2>${faqHtml(homeFaq)}</section>`;
+<section class="wrap block"><h2>Questions</h2>${faqHtml(homeFaq(apps))}</section>`;
   return layout({ path: '/', page: 'home', title: 'Omi Developer: Free Omi Apps, Reviews and Guides', description: site.description, body,
-    graph: [org, person, { '@type': 'WebSite', '@id': `${site.origin}/#site`, url: `${site.origin}/`, name: site.name, publisher: { '@id': orgId }, inLanguage: 'en-US' }, faqLd(homeFaq)] });
+    graph: [org, person, { '@type': 'WebSite', '@id': `${site.origin}/#site`, url: `${site.origin}/`, name: site.name, publisher: { '@id': orgId }, inLanguage: 'en-US' }, faqLd(homeFaq(apps))] });
 }
 
 export function appsIndex({ apps }) {
   const live = apps.filter((a) => a.status === 'prompt');
   const car = apps.filter((a) => a.status !== 'prompt');
-  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Free apps for Omi</h1><p class="lead">The work apps are prompts you can read before you use them. Copy one, paste it into the Omi app, and keep it private to you. Tesla Connect is for your car.</p></div></section>
+  const body = `<section class="pagehead">${pendant}<div class="wrap pic"><h1>Free apps for Omi</h1><p class="lead">${inStore(apps) ? 'The work apps write your notes and can save them to your CRM. Prefer to do it yourself? Each page has the prompt to copy.' : 'The work apps are prompts you can read before you use them. Copy one, paste it into the Omi app, and keep it private to you.'} Tesla Connect is for your car.</p></div></section>
 <section class="wrap block"><ul class="applist">${live.map(appRow).join('\n')}</ul></section>
-<section class="shelf block"><div class="wrap split"><h2>How to add one</h2>${installSteps}</div></section>
+<section class="shelf block"><div class="wrap split"><h2>${inStore(apps) ? 'How to add one from its prompt' : 'How to add one'}</h2>${installSteps}</div></section>
 <section class="wrap block"><div class="head"><h2>${car[0].store ? 'For your car' : 'In testing'}</h2></div><ul class="applist">${car.map(appRow).join('')}</ul></section>
 ${buyBand('apps')}`;
   return layout({ path: '/apps', page: 'apps', image: 'apps', title: 'Free Omi Apps for Work: Prompts You Can Copy', description: 'Free Omi apps for real estate agents, sales reps, service techs and attorneys. Copy the prompt into the Omi app. No code, no account.', body,
@@ -161,15 +164,20 @@ ${buyBand('apps')}`;
 
 const installSteps = `<ol class="steps"><li>Copy the prompt.</li><li>In the Omi app, open Explore, then Create an App. Set it to private.</li><li>Paste the prompt in as a memory prompt, then install the app.</li><li>Have a conversation. The notes show up when it ends.</li></ol>`;
 
+// Shown once an app is in the Omi store
+const crmBlock = (a) => `<section class="shelf block" id="crm"><div class="wrap split"><div><h2>Works with your CRM</h2><p>Connect once. ${esc(a.crm)} It works with GoHighLevel, and with others through Zapier or Make. If it isn’t sure who someone is, it asks you.</p><p><a href="/privacy/${a.slug}">Read the privacy policy</a></p></div>
+<ol class="steps"><li>Install ${esc(a.name)} in the Omi app and open it.</li><li>Agree to the privacy policy and type in the code Omi sends you.</li><li>Paste your CRM key once.</li><li>Have a conversation. Omi tells you when the notes are ready.</li></ol></div></section>\n`;
+
 export function appPage(a, { apps }) {
   const path = `/apps/${a.slug}`;
   const graph = [org, person, crumbs([['Home', '/'], ['Apps', '/apps'], [a.name, path]])];
   const others = apps.filter((x) => x.slug !== a.slug && x.status === 'prompt').slice(0, 2);
   if (a.status === 'prompt') {
-    graph.push({ '@type': 'SoftwareApplication', name: a.name, url: url(path), description: a.intro, applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, Android (inside the Omi app)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@id': personId } });
-    const body = `<section class="pagehead">${pendant}<div class="wrap pic"><p class="who">For ${esc(a.who.replace(/^[A-Z](?=[a-z])/, (c) => (a.who.startsWith('Tesla') ? c : c.toLowerCase())))}</p><h1>${esc(a.name)}</h1><p class="lead">${esc(a.intro)}</p><div class="acts">${copyBtn(a.slug, 'btn')}<a href="#prompt">Read it first</a></div></div></section>
+    const intro = a.store ? a.intro.replace('is a prompt for the Omi app', 'is an Omi app') : a.intro;
+    graph.push({ '@type': 'SoftwareApplication', name: a.name, url: url(path), description: intro, applicationCategory: 'BusinessApplication', operatingSystem: 'iOS, Android (inside the Omi app)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@id': personId } });
+    const body = `<section class="pagehead">${pendant}<div class="wrap pic"><p class="who">For ${esc(a.who.replace(/^[A-Z](?=[a-z])/, (c) => (a.who.startsWith('Tesla') ? c : c.toLowerCase())))}</p><h1>${esc(a.name)}</h1><p class="lead">${esc(intro)}</p><div class="acts">${a.store ? `${storeBtn(a)}<a href="#crm">See how it connects</a>` : `${copyBtn(a.slug, 'btn')}<a href="#prompt">Read it first</a>`}</div></div></section>
 <section class="wrap block"><h2>What it does with a conversation</h2><div class="sheet">${sheet(a, 'h3')}</div></section>
-<section class="shelf block" id="prompt"><div class="wrap split"><div><h2>The prompt</h2><p>This is the whole app. Change the sections to match how you work.</p>${installSteps}</div>
+${a.store ? crmBlock(a) : ''}<section class="${a.store ? 'wrap' : 'shelf'} block" id="prompt"><div class="${a.store ? '' : 'wrap '}split"><div><h2>${a.store ? 'Or use the prompt yourself' : 'The prompt'}</h2><p>${a.store ? 'This runs inside your own Omi account, without the CRM connection.' : 'This is the whole app.'} Change the sections to match how you work.</p>${installSteps}</div>
 <div class="promptbox"><pre tabindex="0"><code>${esc(a.prompt)}</code></pre>${copyBtn(a.slug, 'btn')}${promptSource(a)}</div></div></section>
 <section class="wrap block"><h2>Get better notes</h2><ul class="tips">${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>Tell people when you’re recording. Some states require everyone in the conversation to agree.</p></section>
 ${buyBand(`app-${a.slug}`)}
@@ -240,9 +248,10 @@ ${signups ? `<h2>Email sign-up</h2><p>If you sign up, we store your email addres
 <h2>Cookies and tracking</h2><p>This site sets no cookies and runs no ad trackers.</p>
 <h2>Hosting</h2><p>Our host processes your IP address to deliver pages and block abuse.</p>
 <h2>The prompts</h2><p>You run our prompts inside your own Omi account. We never receive your recordings, transcripts or notes from them.</p>
+<h2>Apps that connect to your CRM</h2><p>If you install one of our apps instead of copying its prompt, it has its own policy: ${['showing-notes', 'sales-signal', 'field-report', 'deposition-digest'].map((s) => `<a href="/privacy/${s}">${s.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ')}</a>`).join(', ')}.</p>
 <h2>Tesla Connect</h2><p>The Tesla app has <a href="/privacy/tesla-connect">its own privacy policy</a>. It lists what the app keeps, who sees it and how to delete it.</p>
 <h2>Ask us</h2><p>To see or delete what we have about you, email <a href="mailto:${site.email}">${site.email}</a>.</p>
-<p class="fine">Updated December 28, 2026.</p></div></div>`;
+<p class="fine">Updated December 30, 2026.</p></div></div>`;
   return layout({ path: '/privacy', page: 'privacy', title: 'Privacy | Omi Developer', description: `What Omi Developer stores${signups ? ': your email if you sign up, and a daily count of buy link taps.' : ', and what Tesla Connect keeps if you link a car.'} No cookies and no ad trackers.`, body, graph: [org, person] });
 }
 
@@ -253,6 +262,13 @@ export function teslaPrivacy() {
   const body = `<section class="pagehead"><div class="wrap"><p class="who">Tesla Connect for Omi</p><h1>Privacy Policy</h1><p>Last updated December 28, 2026</p>${text.slice(0, cut)}</div></section>
 <div class="wrap block"><div class="prose">${text.slice(cut)}</div></div>`;
   return layout({ path: '/privacy/tesla-connect', page: 'privacy-tesla-connect', image: 'app-tesla-connect', title: 'Privacy Policy | Tesla Connect for Omi', description: 'What Tesla Connect for Omi keeps, what it doesn’t, who else is involved, and how to delete your data.', body, graph: [org, person] });
+}
+
+// The same policy the setup page shows. Built in omi-app-factory, apps/notes-server.
+export function appPrivacy(a) {
+  const body = `<section class="pagehead"><div class="wrap"><p class="who">${esc(a.name)} for Omi</p><h1>Privacy Policy</h1><p>Last updated December 30, 2026</p></div></section>
+<div class="wrap block"><div class="prose">${appPolicy(a.slug)}</div></div>`;
+  return layout({ path: `/privacy/${a.slug}`, page: `privacy-${a.slug}`, image: `app-${a.slug}`, title: `Privacy Policy | ${a.name} for Omi`, description: `What ${a.name} for Omi keeps, what it doesn’t, who else is involved, and how to delete your data.`, body, graph: [org, person] });
 }
 
 export function notFound() {
