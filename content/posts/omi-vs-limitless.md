@@ -1,10 +1,10 @@
 ---
 title: "Limitless stopped selling its pendant. Here's how to move to Omi"
-seoTitle: "Omi vs Limitless 2026: Moving After the Meta Deal"
+seoTitle: "Limitless Pendant Alternative: How to Move to Omi"
 description: "Limitless stopped selling the Pendant on December 5, 2025. What happens to yours, how to use it with the Omi app, and when to buy an Omi instead."
 kind: Comparison
 date: 2026-04-25
-updated: 2026-12-24
+updated: 2026-12-29
 answer: "You can't buy a new Limitless Pendant from Limitless. It stopped selling them on December 5, 2025, after Meta acquired the company, and it has only promised support through 2026. If you own one, Omi's app lists the Limitless Pendant as a supported device, so try that before you buy anything."
 faq:
   - q: Can you still buy a Limitless Pendant?

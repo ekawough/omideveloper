@@ -24,29 +24,21 @@ A new post is one Markdown file. Copy an existing one and keep all the fields at
 
 ## On Vercel for now
 
-Vercel publishes `main`. It has no Worker, so its build leaves out the email form and buy link taps aren't counted. To see that version locally, run `VERCEL=1 npm run check`. A Cloudflare build has the form.
+Vercel still builds `main` as a backup, but it isn't the live site. It has no Worker, so its build leaves out the email form and buy link taps aren't counted. To see that version locally, run `VERCEL=1 npm run check`. A Cloudflare build has the form.
 
-## First deploy to Cloudflare
+## Hosting
 
-Nothing here touches the live domain until step 5.
+The site has run on Cloudflare since December 29, 2026: a Worker named `omideveloper` with a D1 database of the same name, in the Kawough Marketing account. DNS is on Cloudflare too, with nameservers `darwin` and `gina.ns.cloudflare.com`. Hostinger is still the registrar.
 
-1. `npx wrangler login`
-2. `npx wrangler d1 create omideveloper`, then add the id it prints to `wrangler.jsonc` as `database_id`.
-3. `npx wrangler d1 migrations apply omideveloper --remote`
-4. `npm run deploy`. The site is now on a `workers.dev` address that search engines are told to skip. Check it there.
-5. Move the domain:
-   1. In Cloudflare, add `omideveloper.com` as a site. Compare the records it imports with the ones at Hostinger.
-   2. Keep `connect` as an A record, copied from Hostinger, with the proxy **off**.
-   3. Delete the imported `www` CNAME. A custom domain can't be added over an existing one.
-   4. At Hostinger, change the nameservers to the two Cloudflare gives you, and wait for the zone to show Active.
-   5. Uncomment `routes` in `wrangler.jsonc` and run `npm run deploy`.
-   6. Set the root record `@` to proxied, and add a Redirect Rule from the root domain to `https://www.omideveloper.com`, keeping the path, with a 301.
-6. Check the live site, then delete `vercel.json` and the Vercel project.
-7. Submit `https://www.omideveloper.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+**Merging to `main` does not update the live site yet.** To publish, run `npx wrangler login` once, then `npm run check` and `npx wrangler deploy` from an up-to-date `main`.
 
-To publish on every push to `main`, connect this repository under Workers & Pages. The Worker's name has to match `name` in `wrangler.jsonc`. Build command: `npm run check`. Deploy command: `npx wrangler deploy`.
+To publish on every push instead, connect this repository in the Worker's Build settings. Build command: `npm run check`. Deploy command: `npx wrangler deploy`.
 
-**To go back:** point the nameservers at Hostinger again. Keep the Vercel project until you're happy.
+- `www` is a custom domain on the Worker. The root domain redirects to it with a Redirect Rule (301).
+- Keep `app`, `connect`, `audio`, `tesla` and all Proton mail records on **DNS only**.
+- Keep Cloudflare Web Analytics off. The privacy page says what the site collects.
+
+**To go back to Vercel:** remove the custom domain from the Worker, then put `www` and `@` back to their Vercel values, both DNS only. Once the site has run a week without problems, delete `vercel.json` and the Vercel project.
 
 ## See the numbers
 
@@ -56,6 +48,11 @@ npx wrangler d1 execute omideveloper --remote --command "SELECT COUNT(*) FROM su
 ```
 
 Counts are taps on a buy link. They hold nothing about who tapped.
+
+## Getting found
+
+- `public/*.txt` holds the IndexNow key. Bing and other search engines read it to accept new page addresses.
+- To prove the site is yours in Google Search Console or Bing Webmaster Tools, paste the HTML tag's code into `verify` in `site.config.mjs`.
 
 ## Things that depend on other places
 

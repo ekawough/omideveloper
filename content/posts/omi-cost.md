@@ -4,11 +4,11 @@ seoTitle: "Omi Price 2026: Device, Free Plan and Pro Cost"
 description: "Omi is $109 to $129 on sale with a free plan. Pro is $29.99 a month or $269.91 a year. What you get, first-year totals, and how the discount works."
 kind: Guide
 date: 2026-12-24
-updated: 2026-12-24
-answer: "Omi costs $109 to $129 on sale, depending on which page of its site you open. List price is $179, and a free plan is included. At $129 with Pro, the first year comes to $398.91 paid yearly or $488.88 paid monthly. Prices were checked on omi.me on December 24, 2026."
+updated: 2026-12-29
+answer: "Omi costs $109 to $129 on sale, depending on which page of its site you open. List price is $179, and a free plan is included. At $109 with Pro, the first year comes to $378.91 paid yearly or $468.88 paid monthly. Prices were checked on omi.me on December 29, 2026."
 faq:
   - q: How much does Omi cost?
-    a: "$109 to $129 on sale and $179 at list price, checked December 24, 2026. Omi's home page showed $129 and its omi.me/pages/product page showed $109."
+    a: "$109 to $129 on sale and $179 at list price, checked December 29, 2026. Omi's home page and its omi.me/pages/product page showed $109. Its omi.me/products/omi page showed $129."
   - q: Does Omi have a monthly fee?
     a: "Only if you want Pro, which is $29.99 a month or $269.91 a year. Buying the pendant doesn't start a subscription, and the free plan isn't a trial."
   - q: Is there an Omi discount code?
@@ -25,7 +25,7 @@ There are two prices to think about: the pendant, which you pay once, and the pl
 
 ## The pendant
 
-Omi's list price is $179. On December 24, 2026 its home page and product page both showed $129, called it a limited-time price, and gave no end date. A different page, [omi.me/pages/product](https://www.omi.me/pages/product), showed $109 that day, and so did its checkout. That's the page our Buy Omi links open.
+Omi's list price is $179. On December 29, 2026 its home page and [omi.me/pages/product](https://www.omi.me/pages/product) both showed $109. That second page is the one our Buy Omi links open. [omi.me/products/omi](https://www.omi.me/products/omi) still showed $129. Omi's home page lists the $109 price through December 31, so check it again after that.
 
 So don't trust a number in a blog post, including this one. Open the page and look at what checkout says.
 
@@ -51,11 +51,11 @@ You'll see older articles mention 1,200 free minutes or a $19 plan. Those are ou
 
 | How you use it | Pendant | Plan | First year |
 |---|---|---|---|
-| Free plan | $129 | $0 | $129.00 |
-| Pro, paid yearly | $129 | $269.91 | $398.91 |
-| Pro, paid monthly | $129 | $359.88 | $488.88 |
+| Free plan | $109 | $0 | $109.00 |
+| Pro, paid yearly | $109 | $269.91 | $378.91 |
+| Pro, paid monthly | $109 | $359.88 | $468.88 |
 
-If the $109 price holds at checkout, take $20 off each total.
+If checkout shows $129 instead, add $20 to each total.
 
 Paying yearly saves $89.97 over paying monthly. Don't do it on day one, though. Start free, and pay monthly for the first month you need Pro. Once you've used it for a full month, switch to yearly.
 
