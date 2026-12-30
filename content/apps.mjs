@@ -5,6 +5,7 @@ export const apps = [
   {
     slug: 'showing-notes', short: 'Real Estate Agents',
     meta: 'A free Omi app for real estate agents. Turns a house showing into the buyer’s likes, concerns, budget and next steps. Copy the prompt.',
+    guide: ['ai-notes-for-real-estate-showings', 'Read how to use it on a showing'],
     name: 'Showing Notes', status: 'prompt', tone: 'mint', who: 'Real estate agents',
     store: '', // Paste the Omi app store link here once the app is public.
     crm: 'The notes go to your CRM on their own.',
