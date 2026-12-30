@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { site, omi, omiLink, signups, verify } from '../site.config.mjs';
+import { site, omi, omiLink, signups, verify, comingSoon } from '../site.config.mjs';
 
 const teslaPolicy = readFileSync(new URL('../content/tesla-privacy.html', import.meta.url), 'utf8');
 const appPolicy = (slug) => readFileSync(new URL(`../content/app-privacy/${slug}.html`, import.meta.url), 'utf8');
@@ -18,7 +18,37 @@ const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@ty
 export const buy = (page, spot, label = 'Buy Omi', cls = 'btn') =>
   `<a class="${cls}" href="${esc(omiLink(page, spot))}" rel="sponsored noopener" data-spot="${spot}">${label} <span class="ad">Ad</span></a>`;
 
-function layout({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page }) {
+function layout(o) { return comingSoon ? plain(o) : full(o); }
+
+// Bare frame used while the site is being redone
+const plain = ({ path, title, description, body, noindex, page }) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(path)}">`}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/soon.css">
+</head>
+<body data-page="${page}">
+<main>
+${body}
+</main>
+<footer><p>${page === 'soon' ? '' : '<a href="/">Omi Developer</a>. '}Independent. Not made or run by Omi. <a href="/privacy">Privacy</a></p></footer>
+</body>
+</html>
+`;
+
+export function soon() {
+  const body = `<h1>Coming soon</h1>
+<p>${site.author} builds apps for the Omi necklace. This site is being redone.</p>
+<p>Already using one of the apps? It still works. For help, email <a href="mailto:${site.email}">${site.email}</a>.</p>`;
+  return layout({ path: '/', page: 'soon', title: 'Omi Developer | Coming soon', description: `${site.author} builds independent apps for the Omi necklace. This site is being redone and will be back soon.`, body });
+}
+
+function full({ path, title, description, body, image = 'home', type = 'website', graph = [], noindex = false, published, modified, markdown, page }) {
   const img = `${site.origin}/og/${image}.png`;
   const on = (p) => (path === p || path.startsWith(`${p}/`) ? ' aria-current="page"' : '');
   return `<!DOCTYPE html>
@@ -270,6 +300,6 @@ export function appPrivacy(a) {
 }
 
 export function notFound() {
-  const body = `<section class="pagehead"><div class="wrap"><h1>That page isn’t here</h1><p class="lead">It may have moved when we rebuilt the site.</p><div class="acts"><a class="btn" href="/apps">See the apps</a><a href="/blog">Read the guides</a></div></div></section>`;
+  const body = `<section class="pagehead"><div class="wrap"><h1>That page isn’t here</h1><p class="lead">It may have moved when we rebuilt the site.</p><div class="acts">${comingSoon ? '<a href="/">Go to the front page</a>' : '<a class="btn" href="/apps">See the apps</a><a href="/blog">Read the guides</a>'}</div></div></section>`;
   return layout({ path: '/404', page: '404', noindex: true, title: 'Page not found | Omi Developer', description: 'This page does not exist.', body });
 }
