@@ -9,6 +9,9 @@ export const site = {
   github: 'https://github.com/ekawough',
 };
 
+// Paste the code from each tool's "HTML tag" option to prove the site is yours. Blank ones are left out.
+export const verify = { google: '', bing: '' };
+
 // The sign-up form saves through the Cloudflare Worker. Vercel has no Worker, so its build leaves the form out.
 export const signups = !process.env.VERCEL;
 
@@ -22,8 +25,8 @@ export const omiLink = (page, spot) =>
 
 // Prices read on omi.me on the date below. Update both together.
 export const omi = {
-  checked: '2026-12-28',
-  checkedText: 'December 28, 2026',
+  checked: '2026-12-29',
+  checkedText: 'December 29, 2026',
   list: '$179',
   sale: '$129', // omi.me/products/omi
   low: '$109', // home page and the page our links open

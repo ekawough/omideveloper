@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { site, omi, omiLink, signups } from '../site.config.mjs';
+import { site, omi, omiLink, signups, verify } from '../site.config.mjs';
 
 const teslaPolicy = readFileSync(new URL('../content/tesla-privacy.html', import.meta.url), 'utf8');
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -29,7 +29,7 @@ function layout({ path, title, description, body, image = 'home', type = 'websit
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(path)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">`}
-<meta property="og:site_name" content="${site.name}">
+${path === '/' && verify.google ? `<meta name="google-site-verification" content="${esc(verify.google)}">\n` : ''}${path === '/' && verify.bing ? `<meta name="msvalidate.01" content="${esc(verify.bing)}">\n` : ''}<meta property="og:site_name" content="${site.name}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -62,7 +62,7 @@ ${body}
 <p class="paid">I earn a commission if you buy through my link.</p>
 <p>Photos and product images: Based Hardware, MIT License.</p></div>
 <nav aria-label="Apps"><h2>Apps</h2><a href="/apps/showing-notes">Showing Notes</a><a href="/apps/sales-signal">Sales Signal</a><a href="/apps/field-report">Field Report</a><a href="/apps/deposition-digest">Deposition Digest</a><a href="/apps/tesla-connect">Tesla Connect</a></nav>
-<nav aria-label="Guides"><h2>Guides</h2><a href="/blog/omi-with-claude">Omi with Claude</a><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/blog/omi-with-plaud">Omi with a Plaud</a></nav>
+<nav aria-label="Guides"><h2>Guides</h2><a href="/blog/omi-with-claude">Omi with Claude</a><a href="/blog/omi-with-chatgpt">Omi with ChatGPT</a><a href="/blog/make-an-omi-app">Make an Omi app</a><a href="/blog/omi-vs-plaud">Omi or Plaud</a><a href="/blog/ai-notes-for-real-estate-showings">Notes for real estate</a></nav>
 <nav aria-label="More"><h2>More</h2><a href="/reviews">Reviews</a><a href="/blog/omi-cost">What Omi costs</a><a href="${site.instagram}" rel="noopener">Instagram</a><a href="${site.github}" rel="noopener">GitHub</a><a href="/privacy">Privacy</a><a href="/feed.xml">RSS feed</a></nav>
 </div></footer>
 </body>
@@ -140,7 +140,7 @@ ${buyBand('home')}
 
 <section class="wrap block plaud" id="plaud"><h2>Already have a Plaud? It works with Omi.</h2><div><p>Connect your Plaud Note or NotePin to Omi’s free app and use the same free apps on what it records. <a href="/blog/omi-with-plaud">See how to pair it</a>.</p><p class="fine">Omi lists these two models as supported. The Note Pro isn’t confirmed.</p></div></section>
 
-${shelf('Guides', ['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'omi-with-plaud', 'omi-cost'].map(by))}
+${shelf('Guides', ['omi-with-claude', 'omi-with-chatgpt', 'make-an-omi-app', 'omi-vs-plaud', 'omi-cost'].map(by))}
 
 <section class="wrap block"><h2>Questions</h2>${faqHtml(homeFaq)}</section>`;
   return layout({ path: '/', page: 'home', title: 'Omi Developer: Free Omi Apps, Reviews and Guides', description: site.description, body,
@@ -171,7 +171,7 @@ export function appPage(a, { apps }) {
 <section class="wrap block"><h2>What it does with a conversation</h2><div class="sheet">${sheet(a, 'h3')}</div></section>
 <section class="shelf block" id="prompt"><div class="wrap split"><div><h2>The prompt</h2><p>This is the whole app. Change the sections to match how you work.</p>${installSteps}</div>
 <div class="promptbox"><pre tabindex="0"><code>${esc(a.prompt)}</code></pre>${copyBtn(a.slug, 'btn')}${promptSource(a)}</div></div></section>
-<section class="wrap block"><h2>Get better notes</h2><ul class="tips">${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>Tell people when you’re recording. Some states require everyone in the conversation to agree.</p></section>
+<section class="wrap block"><h2>Get better notes</h2><ul class="tips">${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p>Tell people when you’re recording. Some states require everyone in the conversation to agree.</p>${a.guide ? `<p class="after"><a href="/blog/${a.guide[0]}">${esc(a.guide[1])}</a></p>` : ''}</section>
 ${buyBand(`app-${a.slug}`)}
 <section class="wrap block"><h2>Other apps</h2><ul class="applist">${others.map(appRow).join('')}</ul></section>`;
     return layout({ path, page: `app-${a.slug}`, image: `app-${a.slug}`, title: `${a.name}: Free Omi App for ${a.short}`, description: a.meta, body, graph });
@@ -196,6 +196,7 @@ export function reviews({ posts }) {
 <section class="wrap block"><h2>The short version</h2><div class="tablewrap" tabindex="0" role="region" aria-label="Which one to get"><table><thead><tr><th>If you</th><th>Get</th><th>Why</th></tr></thead><tbody>
 <tr><td>Aren’t sure you’d use one</td><td>The free Omi app</td><td>It records with the phone you have</td></tr>
 <tr><td>Meet people in person and want notes your way</td><td><a href="/blog/omi-ai-necklace-review-2026">Omi</a></td><td>You write the instructions</td></tr>
+<tr><td>Can’t pick between Omi and Plaud</td><td><a href="/blog/omi-vs-plaud">See them side by side</a></td><td>One records by itself, one waits for a button</td></tr>
 <tr><td>Already own a Plaud</td><td><a href="/blog/omi-with-plaud">Omi’s free app</a></td><td>It works with the Plaud Note and NotePin</td></tr>
 <tr><td>Own a Limitless Pendant</td><td><a href="/blog/omi-vs-limitless">Keep it for now</a></td><td>Try it with Omi’s app first</td></tr>
 </tbody></table></div></section>

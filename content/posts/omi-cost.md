@@ -4,11 +4,11 @@ seoTitle: "Omi Price 2026: Device, Free Plan and Pro Cost"
 description: "Omi is $109 to $129 on sale with a free plan. Pro is $29.99 a month or $269.91 a year. What you get, first-year totals, and how the discount works."
 kind: Guide
 date: 2026-12-24
-updated: 2026-12-28
-answer: "Omi costs $109 to $129 on sale, depending on which page of its site you open. List price is $179, and a free plan is included. At $109 with Pro, the first year comes to $378.91 paid yearly or $468.88 paid monthly. Prices were checked on omi.me on December 28, 2026."
+updated: 2026-12-29
+answer: "Omi costs $109 to $129 on sale, depending on which page of its site you open. List price is $179, and a free plan is included. At $109 with Pro, the first year comes to $378.91 paid yearly or $468.88 paid monthly. Prices were checked on omi.me on December 29, 2026."
 faq:
   - q: How much does Omi cost?
-    a: "$109 to $129 on sale and $179 at list price, checked December 28, 2026. Omi's home page and its omi.me/pages/product page showed $109. Its omi.me/products/omi page showed $129."
+    a: "$109 to $129 on sale and $179 at list price, checked December 29, 2026. Omi's home page and its omi.me/pages/product page showed $109. Its omi.me/products/omi page showed $129."
   - q: Does Omi have a monthly fee?
     a: "Only if you want Pro, which is $29.99 a month or $269.91 a year. Buying the pendant doesn't start a subscription, and the free plan isn't a trial."
   - q: Is there an Omi discount code?
@@ -25,7 +25,7 @@ There are two prices to think about: the pendant, which you pay once, and the pl
 
 ## The pendant
 
-Omi's list price is $179. On December 28, 2026 its home page and [omi.me/pages/product](https://www.omi.me/pages/product) both showed $109. That second page is the one our Buy Omi links open. [omi.me/products/omi](https://www.omi.me/products/omi) still showed $129. Omi calls these limited-time prices and gives no end date.
+Omi's list price is $179. On December 29, 2026 its home page and [omi.me/pages/product](https://www.omi.me/pages/product) both showed $109. That second page is the one our Buy Omi links open. [omi.me/products/omi](https://www.omi.me/products/omi) still showed $129. Omi's home page lists the $109 price through December 31, so check it again after that.
 
 So don't trust a number in a blog post, including this one. Open the page and look at what checkout says.
 

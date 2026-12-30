@@ -57,6 +57,11 @@ npx wrangler d1 execute omideveloper --remote --command "SELECT COUNT(*) FROM su
 
 Counts are taps on a buy link. They hold nothing about who tapped.
 
+## Getting found
+
+- `public/*.txt` holds the IndexNow key. Bing and other search engines read it to accept new page addresses.
+- To prove the site is yours in Google Search Console or Bing Webmaster Tools, paste the HTML tag's code into `verify` in `site.config.mjs`.
+
 ## Things that depend on other places
 
 - `/showing-notes/*` is passed through to the old server at `connect.omideveloper.com`, which was down when last checked in December 2026.
