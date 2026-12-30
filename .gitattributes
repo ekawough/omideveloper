@@ -1,0 +1,2 @@
+# The build reads these files with Unix line endings, on Windows too.
+* text=auto eol=lf

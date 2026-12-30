@@ -26,27 +26,25 @@ A new post is one Markdown file. Copy an existing one and keep all the fields at
 
 Vercel publishes `main`. It has no Worker, so its build leaves out the email form and buy link taps aren't counted. To see that version locally, run `VERCEL=1 npm run check`. A Cloudflare build has the form.
 
-## First deploy to Cloudflare
+## Move to Cloudflare
 
-Nothing here touches the live domain until step 5.
+A test copy went up on Cloudflare on December 29, 2026, with its database. The live domain was not changed. To update the copy, run `npx wrangler login` once, then `npm run deploy`.
 
-1. `npx wrangler login`
-2. `npx wrangler d1 create omideveloper`, then add the id it prints to `wrangler.jsonc` as `database_id`.
-3. `npx wrangler d1 migrations apply omideveloper --remote`
-4. `npm run deploy`. The site is now on a `workers.dev` address that search engines are told to skip. Check it there.
-5. Move the domain:
-   1. In Cloudflare, add `omideveloper.com` as a site. Compare the records it imports with the ones at Hostinger.
-   2. Keep `connect` as an A record, copied from Hostinger, with the proxy **off**.
-   3. Delete the imported `www` CNAME. A custom domain can't be added over an existing one.
-   4. At Hostinger, change the nameservers to the two Cloudflare gives you, and wait for the zone to show Active.
-   5. Uncomment `routes` in `wrangler.jsonc` and run `npm run deploy`.
-   6. Set the root record `@` to proxied, and add a Redirect Rule from the root domain to `https://www.omideveloper.com`, keeping the path, with a 301.
-6. Check the live site, then delete `vercel.json` and the Vercel project.
-7. Submit `https://www.omideveloper.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+To move the domain without downtime, change the nameservers first and the website second:
+
+1. In Cloudflare, add `omideveloper.com` as a site on the Free plan.
+2. Compare the records it imports with the full list at Hostinger, one by one. Cloudflare's scan can miss some. Email needs all of these: both `MX` records, both root `TXT` records, `_dmarc`, and the three `protonmail` `_domainkey` CNAMEs. Copy `connect` and `app` as they are.
+3. Set every record to **DNS only**, including `@` and `www`, which still point to Vercel. The switch then changes nothing for visitors.
+4. Check that DNSSEC is off at Hostinger. Change the nameservers there to the two Cloudflare gives you, and wait for the site to show Active and its certificate to be ready.
+5. Check that email and the website still work.
+6. Delete the `www` CNAME, uncomment `routes` in `wrangler.jsonc`, and run `npm run deploy`. A custom domain can't be added over an existing CNAME.
+7. Set `@` to proxied, and add a Redirect Rule from the root domain to `https://www.omideveloper.com`, keeping the path, with a 301.
+8. Check the live site. After a week without problems, delete `vercel.json` and the Vercel project.
+9. Submit `https://www.omideveloper.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 To publish on every push to `main`, connect this repository under Workers & Pages. The Worker's name has to match `name` in `wrangler.jsonc`. Build command: `npm run check`. Deploy command: `npx wrangler deploy`.
 
-**To go back:** point the nameservers at Hostinger again. Keep the Vercel project until you're happy.
+**To go back:** in Cloudflare, remove the custom domain and put the `www` CNAME and `@` record back to their Vercel values, both DNS only. This is quicker than changing the nameservers again.
 
 ## See the numbers
 

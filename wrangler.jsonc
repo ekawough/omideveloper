@@ -10,8 +10,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*", "/showing-notes/*"]
   },
-  // Create it with `npx wrangler d1 create omideveloper`, then paste the id it prints as "database_id".
-  "d1_databases": [{ "binding": "DB", "database_name": "omideveloper", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "omideveloper", "database_id": "d77a6221-9ca7-479f-81e0-f452c921cab8", "migrations_dir": "migrations" }],
   // 20 form posts or link counts per minute from one address
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }],
   "observability": { "enabled": true }
