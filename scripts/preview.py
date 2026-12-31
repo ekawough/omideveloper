@@ -21,6 +21,8 @@ js = open('dist/site.js').read()
 tabs, rest = js.split('// Copy buttons'); live = '// Copy buttons' + rest.split('// Count taps')[0]
 router = '''
 const MEDIA = %s;
+// iPhones only play video from a blob address
+for (const k in MEDIA) if (k.endsWith('.mp4')) MEDIA[k] = URL.createObjectURL(new Blob([Uint8Array.from(atob(MEDIA[k].split(',')[1]), (c) => c.charCodeAt(0))], { type: 'video/mp4' }));
 const site = document.getElementById('site');
 const fit = () => { const r = document.documentElement; r.style.zoom = ''; const w = Math.min(screen.width, screen.height); if (w <= 512 && innerWidth > w * 1.3) r.style.zoom = innerWidth / w; };
 fit(); addEventListener('resize', fit);

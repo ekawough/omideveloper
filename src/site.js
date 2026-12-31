@@ -5,6 +5,7 @@ if (!calm && !navigator.connection?.saveData) {
   const seen = new IntersectionObserver((all) => {
     for (const { target: v, isIntersecting } of all) {
       if (!isIntersecting) { v.pause(); continue; }
+      v.muted = true;
       if (!v.src) v.src = v.dataset.src;
       v.play().then(() => v.classList.add('on'), () => {});
     }

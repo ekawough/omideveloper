@@ -127,11 +127,11 @@ const inStore = (apps) => apps.some((a) => a.status === 'prompt' && a.store);
 
 const postRow = (p) => `<li><h3><a href="/blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p></li>`;
 // A real scene behind each page title
-const scene = (name) => name === 'box' ? '<img class="scene" src="/img/box.webp" alt="" width="943" height="522">' : `<img class="scene" src="/clips/${name}.jpg" alt="" width="1280" height="718">`;
+const scene = (name) => name === 'box' ? '<img class="scene" src="/img/box.webp" alt="" width="943" height="522">' : `<img class="scene" src="/clips/${name}.jpg" alt="" width="1280" height="720">`;
 const sceneFor = { 'ai-notes-for-real-estate-showings': 'showing-notes', 'omi-webhook-tutorial': 'field-report', 'make-an-omi-app': 'field-report', 'omi-cost': 'box', 'omi-vs-limitless': 'box', 'omi-vs-plaud': 'box' };
 
 // Footage: the still shows first, the clip plays only while it is on screen
-const film = (slug, on = true) => `<div class="film" data-film="${slug}"${on ? '' : ' hidden'}><img src="/clips/${slug}.jpg" alt="" width="1280" height="718">${existsSync(new URL(`../public/clips/${slug}.mp4`, import.meta.url)) ? `<video muted loop playsinline preload="none" data-src="/clips/${slug}.mp4" aria-hidden="true" tabindex="-1"></video>` : ''}</div>`;
+const film = (slug, on = true) => `<div class="film" data-film="${slug}"${on ? '' : ' hidden'}><img src="/clips/${slug}.jpg" alt="" width="1280" height="720">${existsSync(new URL(`../public/clips/${slug}.mp4`, import.meta.url)) ? `<video muted loop playsinline preload="none" data-src="/clips/${slug}.mp4" aria-hidden="true" tabindex="-1"></video>` : ''}</div>`;
 
 // The demo: people talk in captions, and each line turns into a note. Every example is made up.
 const homeNotes = { 'showing-notes': [1, 2, 3, 5], 'sales-signal': [1, 2, 3, 5], 'field-report': [2, 3, 5, 6], 'deposition-digest': [0, 2, 3, 6] };
