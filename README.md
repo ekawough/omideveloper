@@ -4,7 +4,7 @@ Free prompt apps for the Omi wearable, plus reviews, comparisons and tutorials. 
 
 ## The site is closed for now
 
-`comingSoon` in `site.config.mjs` is `true`. The build is one "coming soon" page, plus `/connect/*`, `/privacy/*` and `/sales-signal`, which the apps need. Every other address sends people to the front page. Set it to `false` to bring the whole site back.
+`comingSoon` in `site.config.mjs` is `true`. The build is one "coming soon" page, plus `/connect/*`, `/privacy/*` and `/sales-signal`, which the apps need. Every other address sends people to the front page. Set it to `false` to bring the whole site back, or run `FULL_SITE=1 npm run build` to look at the whole site without changing it.
 
 ## Change something
 
@@ -67,4 +67,4 @@ Counts are taps on a buy link. They hold nothing about who tapped.
 - `/connect/<app>` pages (`public/connect`) and the policies in `content/app-privacy` are built in the `omi-app-factory` repository, `apps/notes-server`. Change them there and copy them over together.
 - When a work app is public in the Omi app store, paste its link into `store` in `content/apps.mjs`.
 - `/sales-signal` is an unlisted page with its own code in `public/sales-signal`.
-- Share images and icons in `public/` are generated and committed. The font is Instrument Sans (SIL Open Font License). Pendant and box images are by Based Hardware (MIT License).
+- Share images and icons in `public/` are generated and committed. The fonts are Funnel Display and Funnel Sans (SIL Open Font License). The five clips in `public/clips` are free Pexels videos (Pexels License): 15887298, 41269610, 6339930, 8135728 and 34194673. Pendant and box images are by Based Hardware (MIT License).

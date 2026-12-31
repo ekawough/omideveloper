@@ -11,7 +11,7 @@ export const site = {
 
 // While this is true, the build is one "coming soon" page plus the setup and privacy pages the apps need.
 // Every other address sends people to that page. Set it to false to bring the whole site back.
-export const comingSoon = true;
+export const comingSoon = !process.env.FULL_SITE;
 
 // Paste the code from each tool's "HTML tag" option to prove the site is yours. Blank ones are left out.
 export const verify = { google: '', bing: '' };

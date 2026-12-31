@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { site, omi, comingSoon } from '../site.config.mjs';
 import { apps } from '../content/apps.mjs';
@@ -13,8 +13,9 @@ const posts = await loadPosts();
 const data = { apps, posts };
 await rm(out, { recursive: true, force: true });
 await cp('public', out, { recursive: true });
-if (comingSoon) for (const f of ['img', 'og']) await rm(`${out}/${f}`, { recursive: true });
-for (const f of comingSoon ? ['soon.css'] : ['site.css', 'site.js']) await cp(`src/${f}`, `${out}/${f}`);
+if (comingSoon) for (const f of ['img', 'og', 'clips']) await rm(`${out}/${f}`, { recursive: true });
+for (const f of comingSoon ? ['soon.css'] : ['site.css']) await cp(`src/${f}`, `${out}/${f}`);
+if (!comingSoon) await put('site.js', await readFile('src/tesla-voice.js', 'utf8') + await readFile('src/site.js', 'utf8'));
 await put('favicon.svg', comingSoon ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#111" d="M0 0h64v64H0z"/><path fill="#fff" d="M20 14h25v8H29v8h14v8H29v12z"/><path fill="#fff" d="M20 42h25v8H20z"/></svg>' : mark(64).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 
 const pages = [

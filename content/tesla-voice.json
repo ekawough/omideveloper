@@ -1,0 +1,181 @@
+{
+  "commands": {
+    "charge_limit": {
+      "done": "Your charge limit is %d percent",
+      "max": 100,
+      "min": 50
+    },
+    "charge_port_close": {
+      "done": "The charge port is closed"
+    },
+    "charge_port_open": {
+      "done": "The charge port is open"
+    },
+    "charge_start": {
+      "done": "Charging has started"
+    },
+    "charge_stop": {
+      "done": "Charging has stopped"
+    },
+    "climate_off": {
+      "done": "Climate is off"
+    },
+    "climate_on": {
+      "done": "Climate is on"
+    },
+    "defrost": {
+      "done": "Defrost is on"
+    },
+    "flash": {
+      "done": "The lights flashed"
+    },
+    "frunk": {
+      "done": "The frunk is open",
+      "opens": true
+    },
+    "honk": {
+      "done": "The horn honked"
+    },
+    "lock": {
+      "done": "Your car is locked"
+    },
+    "remote_start": {
+      "done": "Your car is ready to drive for two minutes",
+      "opens": true
+    },
+    "seat_heat_off": {
+      "done": "Your seat heater is off"
+    },
+    "seat_heat_on": {
+      "done": "Your seat heater is on high"
+    },
+    "sentry_off": {
+      "done": "Sentry Mode is off"
+    },
+    "sentry_on": {
+      "done": "Sentry Mode is on"
+    },
+    "set_temp": {
+      "done": "Climate is set to %d degrees",
+      "max": 82,
+      "min": 60
+    },
+    "status": {
+      "done": ""
+    },
+    "trunk": {
+      "done": "The trunk is moving",
+      "opens": true
+    },
+    "unlock": {
+      "done": "Your car is unlocked",
+      "opens": true
+    },
+    "windows_close": {
+      "done": "The windows are closed"
+    },
+    "windows_vent": {
+      "done": "The windows are vented",
+      "opens": true
+    }
+  },
+  "end": "^(?:\\s*(?:please|now|for me|for us|right now|thanks|thank you|real quick|quickly|quick|already|okay|ok))*\\s*(?:$|[.!?])",
+  "join": "^(?:\\s*(?:please|now|for me|for us|right now|quickly|quick))*\\s*(?:,\\s*(?:and\\s+|then\\s+)?|(?:and\\s+then|and|then)\\s+)",
+  "junk": "[^a-z0-9.,!? ]",
+  "lead": "^(?:please|kindly|can you|could you|would you|will you|can we|could we|go ahead and|go ahead|go and|go|i need you to|i want you to|id like you to|i would like you to|i need to|i want to|id like to|we need to|we want to|lets|let us|you can|quickly|quick|just|now|so|well|yeah|yes|okay|ok|hey|um|uh|and|then|also|to|my|[,\\s])\\s*",
+  "rules": [
+    {
+      "name": "lock",
+      "re": "^(?:lock(?: up)?(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?(?: up)?)\\b"
+    },
+    {
+      "name": "unlock",
+      "re": "^(?:(?:unlock|un lock|on lock)(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?|open (?:up )?(?:(?:the|my|our|your|this|that|a|all the|all) )?(?:car doors?|car|doors?))\\b"
+    },
+    {
+      "name": "trunk",
+      "re": "^(?:(?:open|pop|close|shut) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:rear )?(?:trunk|boot|hatch|liftgate))\\b"
+    },
+    {
+      "name": "frunk",
+      "re": "^(?:(?:open|pop) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:frunk|front trunk|front))\\b"
+    },
+    {
+      "name": "climate_on",
+      "re": "^(?:(?:turn on|start) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:ac|air|air conditioning|climate|climate control|heat|heater)|turn (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:ac|air|climate|heat|heater) on|(?:warm|heat|cool)(?: up| down)?(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?(?: up| down)?|precondition(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?)\\b"
+    },
+    {
+      "name": "climate_off",
+      "re": "^(?:(?:turn off|stop) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:ac|air|air conditioning|climate|climate control|heat|heater)|turn (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:ac|air|climate|heat|heater) off)\\b"
+    },
+    {
+      "name": "set_temp",
+      "re": "^(?:(?:set|turn|change|warm|heat|cool) (?:up |down )?(?:(?:(?:the|my|our|your|this|that|a|all the|all) )?(?:temperature|temp|climate|ac|heat|car|it) )?(?:up |down )?(?:to|at) ([0-9]{2})(?: degrees)?)\\b"
+    },
+    {
+      "name": "defrost",
+      "re": "^(?:defrost(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?|(?:turn on|start) (?:(?:the|my|our|your|this|that|a|all the|all) )?defrost(?:er)?|defrost (?:(?:the|my|our|your|this|that|a|all the|all) )?wind(?:ow|shield)s?)\\b"
+    },
+    {
+      "name": "seat_heat_on",
+      "re": "^(?:(?:turn on|start) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:seat heater|heated seat|seat heat)s?|(?:warm|heat)(?: up)? (?:(?:the|my|our|your|this|that|a|all the|all) )?seats?)\\b"
+    },
+    {
+      "name": "seat_heat_off",
+      "re": "^(?:(?:turn off|stop) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:seat heater|heated seat|seat heat)s?)\\b"
+    },
+    {
+      "name": "charge_start",
+      "re": "^(?:(?:start|begin|resume) charging(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?|charge(?: up)?(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:car|tesla|it)))\\b"
+    },
+    {
+      "name": "charge_stop",
+      "re": "^(?:(?:stop|pause|end) charging(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?)\\b"
+    },
+    {
+      "name": "charge_limit",
+      "re": "^(?:(?:set|change) (?:(?:the|my|our|your|this|that|a|all the|all) )?charge limit (?:to|at) ([0-9]{2,3})(?: ?percent)?|(?:charge) (?:(?:(?:the|my|our|your|this|that|a|all the|all) )?(?:car|tesla|it) )?to ([0-9]{2,3})(?: ?percent)?)\\b"
+    },
+    {
+      "name": "charge_port_open",
+      "re": "^(?:(?:open|pop|unlock) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:charge|charging|charger) ?(?:port|door))\\b"
+    },
+    {
+      "name": "charge_port_close",
+      "re": "^(?:(?:close|shut) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:charge|charging|charger) ?(?:port|door))\\b"
+    },
+    {
+      "name": "flash",
+      "re": "^(?:flash (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:head)?lights?|(?:find|where is|wheres|where) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:car|tesla))\\b"
+    },
+    {
+      "name": "honk",
+      "re": "^(?:honk(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?horn)?|beep(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?horn)?)\\b"
+    },
+    {
+      "name": "windows_vent",
+      "re": "^(?:(?:vent|crack|open) (?:(?:the|my|our|your|this|that|a|all the|all) )?windows?)\\b"
+    },
+    {
+      "name": "windows_close",
+      "re": "^(?:(?:close|shut|roll up) (?:(?:the|my|our|your|this|that|a|all the|all) )?windows?)\\b"
+    },
+    {
+      "name": "sentry_on",
+      "re": "^(?:(?:turn on|start|enable) (?:(?:the|my|our|your|this|that|a|all the|all) )?sentry(?: mode)?|turn (?:(?:the|my|our|your|this|that|a|all the|all) )?sentry(?: mode)? on|sentry(?: mode)? on)\\b"
+    },
+    {
+      "name": "sentry_off",
+      "re": "^(?:(?:turn off|stop|disable) (?:(?:the|my|our|your|this|that|a|all the|all) )?sentry(?: mode)?|turn (?:(?:the|my|our|your|this|that|a|all the|all) )?sentry(?: mode)? off|sentry(?: mode)? off)\\b"
+    },
+    {
+      "name": "remote_start",
+      "re": "^(?:(?:remote start|start)(?: (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:whole |entire |damn )?(?:car doors?|cars?|tesla|doors?|vehicle|truck|cybertruck|ride|model [3sxy]|it))?)\\b"
+    },
+    {
+      "name": "status",
+      "re": "^(?:(?:status|(?:whats|what is|hows|how is|check|check on) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:battery|charge|range|car|tesla|status)(?: (?:level|status|doing|at))?|how much (?:battery|charge|range)(?: (?:do i have|is left|left|have i got))?(?: left)?|(?:is|are) (?:(?:the|my|our|your|this|that|a|all the|all) )?(?:car|tesla|doors?|it) (?:locked|unlocked|charging)))\\b"
+    }
+  ],
+  "wake": "(?:^|[.!?]\\s*|\\b(?:hey|hay|hi|ok|okay|yo)[,.!]?\\s+)(?:hey[,.!]?\\s+|ok(?:ay)?[,.!]?\\s+)?(?:tesla|tessla|tesler)\\b[,.!?:;]*\\s*"
+}
