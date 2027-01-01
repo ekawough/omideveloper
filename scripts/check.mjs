@@ -1,7 +1,7 @@
 // Fails if a page has a broken link, missing SEO tags, a wrong buy link, or a claim we can't make.
 import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
-import { affiliate, site } from '../site.config.mjs';
+import { affiliate, site, comingSoon } from '../site.config.mjs';
 
 const files = (await readdir('dist', { recursive: true })).map((f) => f.replaceAll('\\', '/')).filter((f) => f.endsWith('.html') && !/^(sales-signal|connect)/.test(f));
 const problems = [];
@@ -27,7 +27,7 @@ for (const f of files) {
     if (canonical !== want) bad(`canonical is ${canonical}`);
   }
   const image = html.match(/og:image" content="(.*?)"/)?.[1].replace(site.origin, '');
-  if (!existsSync(`dist${image}`)) bad(`no share image ${image}. Run npm run images`);
+  if (!comingSoon && !existsSync(`dist${image}`)) bad(`no share image ${image}. Run npm run images`);
   for (const [, block] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(block); } catch { bad('structured data is not valid JSON'); } }
   const seen = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   if (new Set(seen).size !== seen.length) bad('repeats an id');
@@ -45,9 +45,12 @@ for (const f of files) {
     const u = new URL(link.replaceAll('&amp;', '&'));
     if (u.searchParams.get('ref') !== affiliate.ref || !link.startsWith(affiliate.base)) bad(`wrong buy link ${link}`);
     if (!tag.includes('rel="sponsored')) bad('buy link is not marked sponsored');
+    if (!html.slice(html.indexOf(tag), html.indexOf('</a>', html.indexOf(tag))).includes('>Ad<')) bad('buy link has no Ad label');
   }
   if (/ETHANJOHNKAWOUG|live on (the )?(omi )?marketplace|\d+% off|—/i.test(html)) bad('has text we agreed not to publish');
 }
+// The apps and their Omi listings link to these, so they must always be in the build
+for (const a of ['showing-notes', 'sales-signal', 'field-report', 'deposition-digest', 'tesla-connect']) for (const p of a === 'tesla-connect' ? ['privacy'] : ['connect', 'privacy']) if (!fileFor(`/${p}/${a}`)) problems.push(`missing /${p}/${a}`);
 const map = await readFile('dist/sitemap.xml', 'utf8');
 for (const [, u] of map.matchAll(/<loc>(.*?)<\/loc>/g)) if (!fileFor(u.replace(site.origin, '') || '/')) problems.push(`sitemap: ${u} does not exist`);
 for (const line of (await readFile('dist/_redirects', 'utf8')).trim().split('\n')) if (!fileFor(line.split(' ')[1])) problems.push(`redirect goes nowhere: ${line}`);

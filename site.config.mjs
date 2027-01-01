@@ -9,6 +9,10 @@ export const site = {
   github: 'https://github.com/ekawough',
 };
 
+// While this is true, the build is one "coming soon" page plus the setup and privacy pages the apps need.
+// Every other address sends people to that page. Set it to false to bring the whole site back.
+export const comingSoon = !process.env.FULL_SITE;
+
 // Paste the code from each tool's "HTML tag" option to prove the site is yours. Blank ones are left out.
 export const verify = { google: '', bing: '' };
 
@@ -17,7 +21,7 @@ export const signups = !process.env.VERCEL;
 
 // The one place the referral link is set. The coupon code is not a ref value, so it never goes here.
 export const affiliate = {
-  base: 'https://www.omi.me/pages/product', // Omi's $109 page. Its tracker picks up the ref here too.
+  base: 'https://www.omi.me/pages/product', // Omi's sale page. Its tracker picks up the ref here too.
   ref: 'ETHAN.OMI.DEVELOPER',
 };
 export const omiLink = (page, spot) =>
@@ -25,11 +29,10 @@ export const omiLink = (page, spot) =>
 
 // Prices read on omi.me on the date below. Update both together.
 export const omi = {
-  checked: '2026-12-29',
-  checkedText: 'December 29, 2026',
+  checked: '2027-01-01',
+  checkedText: 'January 1, 2027',
   list: '$179',
-  sale: '$129', // omi.me/products/omi
-  low: '$109', // home page and the page our links open
+  low: '$129', // home page, product page and the page our links open
   proMonth: '$29.99',
   proYear: '$269.91',
 };
